@@ -145,7 +145,7 @@ export default {
 
 .shell-aside {
   background: linear-gradient(180deg, rgba(233, 251, 255, 0.86), rgba(214, 245, 239, 0.82)),
-    url('~@/assets/images/campus-bg.png') left center / cover no-repeat;
+    url('~@/assets/images/campus-bg.jpg') left center / cover no-repeat;
   position: relative;
   overflow: hidden;
 }
@@ -170,7 +170,7 @@ export default {
 .shell-header {
   height: 54px !important;
   background: linear-gradient(180deg, rgba(224, 249, 255, 0.92), rgba(255, 255, 255, 0.88)),
-    url('~@/assets/images/campus-bg.png') top right / cover no-repeat;
+    url('~@/assets/images/campus-bg.jpg') top right / cover no-repeat;
   backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(215, 236, 234, 0.72);
   display: flex;
@@ -184,7 +184,7 @@ export default {
 .shell-main {
   padding: 0;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.64)),
-    url('~@/assets/images/campus-bg.png') center / cover no-repeat;
+    url('~@/assets/images/campus-bg.jpg') center / cover no-repeat;
   overflow-y: auto;
   flex: 1;
   min-width: 0;

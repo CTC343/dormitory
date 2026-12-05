@@ -19,7 +19,7 @@
             <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
         </div>
-        <h1>渭南师范<br />学院</h1>
+        <h1>渭南师范学院</h1>
         <p>高效管理 · 贴心服务</p>
       </div>
       <div class="art-footer"> WNU </div>
@@ -214,6 +214,7 @@
   line-height: 1.3;
   margin-bottom: 16px;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 .art-content p {
@@ -387,7 +388,6 @@
     letter-spacing: 0;
     margin: 0;
   }
-  .art-content h1 br,
   .art-footer {
     display: none;
   }

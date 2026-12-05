@@ -1,14 +1,39 @@
 package com.example.springboot.entity;
+
 import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
-@Data@AllArgsConstructor@NoArgsConstructor@TableName(value="dorm_manager")public class DormManager{@TableId("username")private String username;
-@JsonProperty(access=JsonProperty.Access.WRITE_ONLY)@TableField("password")private String password;
-@TableField("dormbuild_id")private int dormBuildId;
-@TableField("name")private String name;
-@TableField("gender")private String gender;
-@TableField("age")private int age;
-@TableField("phone_num")private String phoneNum;
-@TableField("email")private String email;
-@TableField("avatar")private String avatar;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@TableName(value = "dorm_manager")
+public class DormManager {
+    @TableId("username")
+    private String username;
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @TableField("password")
+    private String password;
+
+    @TableField("dormbuild_id")
+    private int dormBuildId;
+
+    @TableField("name")
+    private String name;
+
+    @TableField("gender")
+    private String gender;
+
+    @TableField("age")
+    private int age;
+
+    @TableField("phone_num")
+    private String phoneNum;
+
+    @TableField("email")
+    private String email;
+
+    @TableField("avatar")
+    private String avatar;
 }

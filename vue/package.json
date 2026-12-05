@@ -5,8 +5,8 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "format": "prettier --write \"src/**/*.{vue,js,css}\" \"public/index.html\" \"*.js\"",
-    "format:check": "prettier --check \"src/**/*.{vue,js,css}\" \"public/index.html\" \"*.js\""
+    "format": "prettier --config .prettierrc.json --write \"src/**/*.{vue,js,css}\" \"public/index.html\" \"*.js\" \"../scripts/*.cjs\"",
+    "format:check": "prettier --config .prettierrc.json --check \"src/**/*.{vue,js,css}\" \"public/index.html\" \"*.js\" \"../scripts/*.cjs\""
   },
   "dependencies": {
     "@element-plus/icons-vue": "^0.2.7",

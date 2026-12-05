@@ -3,6 +3,19 @@ module.exports = {
   // 使用 history 路由时需使用根路径，避免直达子路由出现 Cannot GET
   publicPath: '/',
 
+  // 保留构建后的业务 JS/CSS 排版，方便查看和定位问题。
+  configureWebpack: {
+    optimization: {
+      minimize: false,
+    },
+  },
+  chainWebpack(config) {
+    config.plugin('html').tap((args) => {
+      args[0].minify = false;
+      return args;
+    });
+  },
+
   devServer: {
     //记住，别写错了devServer//设置本地默认端口  选填
     // port: 9876,

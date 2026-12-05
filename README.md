@@ -100,6 +100,14 @@ npm run build
 
 可选公网演示：先运行后端并构建前端，安装 Cloudflare Tunnel 后执行 `start-public.ps1 -TunnelExe <cloudflared路径> -NodeExe <node路径>`，通过 `stop-public.ps1` 停止。
 
+## 源码排版与图片替换
+
+业务源码使用多行排版，编辑器缩进规则见 `.editorconfig`。前端和公网网关可在 `vue` 目录执行 `npm run format` 统一排版，执行 `npm run format:check` 检查格式。构建后的业务 JS、CSS 和 HTML 也保留可读排版。
+
+系统背景图是 `vue/src/assets/images/campus-bg.jpg`，侧栏校徽是 `vue/src/assets/logo-wnu.jpg`。请替换源码中的图片，使用与扩展名一致的图片格式。开发模式会重新编译资源；部署静态页面时需重新执行 `npm run build`。
+
+`vue/dist/` 是生成目录，请勿直接在其中替换图片或修改代码；构建时会依据源码更新这些文件，并生成带内容哈希的新资源路径。
+
 ## 目录
 
 - `Dormitory_business/src/main/`：后端代码、配置和 H2 初始化脚本

@@ -5,7 +5,7 @@
       <div class="brand-icon">
         <img
           alt=""
-          src="@/assets/logo-pixel-dorm.png"
+          src="@/assets/logo-wnu.jpg"
         />
       </div>
       <div class="brand-text">

@@ -75,3 +75,9 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+### Local-only launchers ###
+/run-backend.bat
+/run-frontend.bat
+/启动公网.bat
+/停止公网.bat

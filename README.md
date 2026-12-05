@@ -96,9 +96,9 @@ cd vue
 npm run build
 ```
 
-`run-backend.bat`、`run-frontend.bat` 是 Windows 本机快捷启动脚本，包含原开发机工具路径，换机时请调整路径，或使用上述通用命令。
+使用上述命令分别启动后端和前端。
 
-可选公网演示：先运行后端并构建前端，安装 Cloudflare Tunnel 后执行 `start-public.ps1 -TunnelExe <cloudflared路径> -NodeExe <node路径>`，通过 `stop-public.ps1` 停止；也可使用对应的“启动公网/停止公网”批处理入口。
+可选公网演示：先运行后端并构建前端，安装 Cloudflare Tunnel 后执行 `start-public.ps1 -TunnelExe <cloudflared路径> -NodeExe <node路径>`，通过 `stop-public.ps1` 停止。
 
 ## 目录
 

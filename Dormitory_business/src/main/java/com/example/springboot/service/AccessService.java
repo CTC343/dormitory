@@ -1,33 +1,17 @@
 package com.example.springboot.service;
-
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.springboot.entity.LargeItemRecord;
-import com.example.springboot.entity.StudentReturnRecord;
-
+import com.example.springboot.entity.*;
 import javax.servlet.http.HttpSession;
 import java.util.Map;
-
-public interface AccessService {
-
-    Page<StudentReturnRecord> findReturnRecords(Integer pageNum, Integer pageSize, String search, HttpSession session);
-
-    int addReturnRecord(StudentReturnRecord record, HttpSession session);
-
-    int updateReturnRecord(Integer id, StudentReturnRecord record, HttpSession session);
-
-    int deleteReturnRecord(Integer id, HttpSession session);
-
-    Page<Map<String, Object>> findLateAlerts(Integer pageNum, Integer pageSize, HttpSession session);
-
-    Map<String, Object> homeAlerts(HttpSession session);
-
-    int handleLateAlert(Integer id, HttpSession session);
-
-    Page<LargeItemRecord> findLargeItemRecords(Integer pageNum, Integer pageSize, String search, HttpSession session);
-
-    int addLargeItemRecord(LargeItemRecord record, HttpSession session);
-
-    int updateLargeItemRecord(Integer id, LargeItemRecord record, HttpSession session);
-
-    int deleteLargeItemRecord(Integer id, HttpSession session);
+public interface AccessService{Page<StudentReturnRecord>findReturnRecords(Integer a,Integer b,String c,HttpSession d);
+int addReturnRecord(StudentReturnRecord e,HttpSession f);
+int updateReturnRecord(Integer id,StudentReturnRecord g,HttpSession h);
+int deleteReturnRecord(Integer id,HttpSession i);
+Page<Map<String,Object>>findLateAlerts(Integer j,Integer k,HttpSession l);
+Map<String,Object>homeAlerts(HttpSession m);
+int handleLateAlert(Integer id,HttpSession n);
+Page<LargeItemRecord>findLargeItemRecords(Integer o,Integer p,String q,HttpSession r);
+int addLargeItemRecord(LargeItemRecord s,HttpSession t);
+int updateLargeItemRecord(Integer id,LargeItemRecord u,HttpSession v);
+int deleteLargeItemRecord(Integer id,HttpSession w);
 }

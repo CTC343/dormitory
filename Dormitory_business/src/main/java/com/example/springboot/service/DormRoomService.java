@@ -1,50 +1,19 @@
 package com.example.springboot.service;
-
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.example.springboot.entity.AdjustRoom;
-import com.example.springboot.entity.DormRoom;
-
-
-public interface DormRoomService extends IService<DormRoom> {
-    //统计没有住满的宿舍数量
-    public int notFullRoom();
-
-    //新增房间
-    int addNewRoom(DormRoom dormRoom);
-
-    //查询房间
-    Page find(Integer pageNum, Integer pageSize, String search);
-
-    Page findByDormBuild(Integer pageNum, Integer pageSize, String search, Integer dormBuildId);
-
-    //更新房间信息
-    int updateNewRoom(DormRoom dormRoom);
-
-    //删除房间信息
-    int deleteRoom(Integer dormRoomId);
-
-    //删除床位上的学生信息
-    int deleteBedInfo(String bedName, Integer dormRoomId, int calCurrentNum);
-
-    //床位信息，查询该学生是否已有宿舍
-    DormRoom judgeHadBed(String username);
-
-    //主页 住宿人数
-    Long selectHaveRoomStuNum();
-
-    //获取每栋宿舍学生总人数
-    Long getEachBuildingStuNum(int dormBuildId);
-
-    //根据调宿申请 更新房间住宿信息
-    int adjustRoomUpdate(AdjustRoom adjustRoom);
-
-    // 检查该房间是否满了
-    DormRoom checkRoomState(Integer dormRoomId);
-
-    // 检查房间是否存在
-    DormRoom checkRoomExist(Integer dormRoomId);
-
-    // 检查床位是否有人
-    DormRoom checkBedState(Integer dormRoomId, int bedNum);
+import com.example.springboot.entity.*;
+public interface DormRoomService extends IService<DormRoom>{public int notFullRoom();
+int addNewRoom(DormRoom a);
+Page find(Integer b,Integer c,String d);
+Page findByDormBuild(Integer e,Integer f,String g,Integer h);
+int updateNewRoom(DormRoom i);
+int deleteRoom(Integer j);
+int deleteBedInfo(String k,Integer l,int m);
+DormRoom judgeHadBed(String n);
+Long selectHaveRoomStuNum();
+Long getEachBuildingStuNum(int o);
+int adjustRoomUpdate(AdjustRoom p);
+DormRoom checkRoomState(Integer q);
+DormRoom checkRoomExist(Integer r);
+DormRoom checkBedState(Integer s,int t);
 }

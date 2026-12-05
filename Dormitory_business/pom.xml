@@ -6,13 +6,12 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>2.6.3</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/>
     </parent>
     <groupId>cn.for</groupId>
     <artifactId>Dormitory_bussiness</artifactId>
     <version>1.0.0</version>
     <name>springboot</name>
-
     <properties>
         <java.version>11</java.version>
     </properties>
@@ -60,13 +59,11 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <!--        mybatis-plus-->
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-boot-starter</artifactId>
             <version>3.5.1</version>
         </dependency>
-        <!--  JSON  net.sf.json.JSONObject  -->
         <dependency>
             <groupId>commons-beanutils</groupId>
             <artifactId>commons-beanutils</artifactId>
@@ -98,21 +95,14 @@
             <version>2.4</version>
             <classifier>jdk15</classifier>
         </dependency>
-        <!--        hutool-->
         <dependency>
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
             <version>5.7.3</version>
         </dependency>
     </dependencies>
-
     <build>
         <plugins>
-            <!-- 2026-09-22 补上 spring-boot-maven-plugin：
-                 本项目原本没有 <build> 段，所以命令行下 mvn spring-boot:run 跑不起来
-                 （在 IDEA 里是直接指定主类运行的，所以这个缺失一直没暴露）。
-                 有了它，README 里的 `mvn spring-boot:run` 才成立，`mvn package` 也能打
-                 出可执行的 fat jar。 -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

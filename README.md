@@ -70,7 +70,7 @@ Linux/macOS 使用 `source .venv/bin/activate` 激活环境，其余命令相同
 
 ## MySQL 部署
 
-首次部署导入基础数据库：
+在项目根目录执行以下命令导入基础数据库（脚本会读取后端资源目录中的共用 seed.sql）：
 
 ```sh
 mysql -u root -p < doc/dormitory.sql

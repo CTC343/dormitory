@@ -1,59 +1,34 @@
 package com.example.springboot.service.impl;
-
-import com.example.springboot.entity.Admin;
-import com.example.springboot.entity.DormManager;
-import com.example.springboot.entity.Student;
-
+import com.example.springboot.entity.*;
 import javax.servlet.http.HttpSession;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
-class ForumSessionHelper {
-
-    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-
-    private ForumSessionHelper() {
-    }
-
-    static String now() {
-        return LocalDateTime.now().format(FORMATTER);
-    }
-
-    static String identity(HttpSession session) {
-        Object identity = session.getAttribute("Identity");
-        return identity == null ? "" : identity.toString();
-    }
-
-    static boolean isManager(HttpSession session) {
-        String identity = identity(session);
-        return "admin".equals(identity) || "dormManager".equals(identity);
-    }
-
-    static String username(HttpSession session) {
-        Object user = session.getAttribute("User");
-        if (user instanceof Student) {
-            return ((Student) user).getUsername();
-        }
-        if (user instanceof Admin) {
-            return ((Admin) user).getUsername();
-        }
-        if (user instanceof DormManager) {
-            return ((DormManager) user).getUsername();
-        }
-        return "";
-    }
-
-    static String name(HttpSession session) {
-        Object user = session.getAttribute("User");
-        if (user instanceof Student) {
-            return ((Student) user).getName();
-        }
-        if (user instanceof Admin) {
-            return ((Admin) user).getName();
-        }
-        if (user instanceof DormManager) {
-            return ((DormManager) user).getName();
-        }
-        return username(session);
-    }
+class ForumSessionHelper{private static final DateTimeFormatter FORMATTER=DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+private ForumSessionHelper(){}
+static String now(){return LocalDateTime.now().format(FORMATTER);
+}
+static String identity(HttpSession a){Object b=a.getAttribute("Identity");
+return b==null?"":b.toString();
+}
+static boolean isManager(HttpSession c){String d=identity(c);
+return"admin".equals(d)||"dormManager".equals(d);
+}
+static String username(HttpSession e){Object f=e.getAttribute("User");
+if(f instanceof Student){return((Student)f).getUsername();
+}
+if(f instanceof Admin){return((Admin)f).getUsername();
+}
+if(f instanceof DormManager){return((DormManager)f).getUsername();
+}
+return"";
+}
+static String name(HttpSession g){Object h=g.getAttribute("User");
+if(h instanceof Student){return((Student)h).getName();
+}
+if(h instanceof Admin){return((Admin)h).getName();
+}
+if(h instanceof DormManager){return((DormManager)h).getName();
+}
+return username(g);
+}
 }

@@ -1,5 +1,1 @@
-.rightSpan {
-    display: inline-block;
-    width: 80px;
-    color: var(--text-secondary);
-}
+.rightSpan{color:var(--text-secondary);display:inline-block;width:80px}

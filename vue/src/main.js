@@ -1,1 +1,23 @@
-import{createApp as s}from"vue";import e from"./App.vue";import o from"./router";import t from"./store";import"./assets/css/global.css";import m from"element-plus";import"element-plus/dist/index.css";import"./assets/css/responsive.css";import*as r from"@element-plus/icons-vue";import p from"element-plus/es/locale/lang/zh-cn";import{installAssistantBridge as i}from"@/utils/assistantBridge";const l=s(e).use(m,{locale:p});for(let s in r)l.component(s,r[s]);l.use(o),l.use(t),i(l),l.mount("#app");
+import { createApp } from 'vue';
+import App from './App.vue';
+import router from './router';
+import store from './store';
+import './assets/css/global.css';
+// element-plus
+import ElementPlus from 'element-plus';
+import 'element-plus/dist/index.css';
+import './assets/css/responsive.css';
+import * as ELIcons from '@element-plus/icons-vue';
+import zhCn from 'element-plus/es/locale/lang/zh-cn';
+import { installAssistantBridge } from '@/utils/assistantBridge';
+
+const app = createApp(App).use(ElementPlus, {
+  locale: zhCn,
+});
+for (let iconName in ELIcons) {
+  app.component(iconName, ELIcons[iconName]);
+}
+app.use(router);
+app.use(store);
+installAssistantBridge(app);
+app.mount('#app');

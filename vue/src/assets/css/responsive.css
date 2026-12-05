@@ -1,1 +1,357 @@
-.mobile-table-hint{display:none}@media (max-width:768px){body{-webkit-text-size-adjust:100%}.el-card,.el-card__body,.el-tab-pane,.el-tabs,.shell-main>*{min-width:0}.shell-main .management-page{padding:12px}.shell-main .management-page>.el-breadcrumb{margin:2px 0 14px!important}.shell-main .management-page>.el-card{margin:0 0 14px!important;min-height:0!important}.shell-main .access-page,.shell-main .crud,.shell-main .utility-page,.shell-main .worker-page{padding:12px}.el-card .el-card__body,.el-card .el-card__header{padding:16px!important}.el-breadcrumb{line-height:1.7}.el-breadcrumb__item{margin-bottom:2px}.management-page .toolbar,.shell-main .access-search,.shell-main .crud-search,.shell-main .management-search,.shell-main .utility-search{align-items:center;display:flex;flex-wrap:wrap;gap:8px;min-width:0;width:100%}.access-search>.el-input,.management-page .toolbar>.el-input,.management-page .toolbar>.el-select,.management-search>.el-input,.shell-main .crud-input,.utility-search>.el-input{flex:1 0 100%;width:100%!important}.access-search>.el-button,.crud-search>.el-button,.management-add .el-button,.management-search>.el-button,.utility-search>.el-button{flex:1;margin:0!important;min-height:40px}.management-search .management-add{float:none!important}.shell-main .crud-toolbar{align-items:stretch;flex-direction:column;gap:12px}.management-page .toolbar .el-button,.utility-actions .el-button+.el-button{margin-left:0}.shell-main .worker-page .heading{align-items:stretch;flex-direction:column}.shell-main .access-hero,.shell-main .utility-hero{padding:16px}.access-hero h2,.utility-hero h2{font-size:20px}.shell-main .access-summary{align-items:center;display:flex;justify-content:space-between;padding:10px 14px}.shell-main .utility-stats{gap:8px}.mobile-table-hint{color:var(--text-muted);display:block;font-size:12px;margin:8px 0}.el-table{max-width:100%}.el-table .el-table__cell.el-table-fixed-column--left,.el-table .el-table__cell.el-table-fixed-column--right{position:static!important;z-index:auto}.el-table .el-table-fixed-column--left:before,.el-table .el-table-fixed-column--right:before{display:none}.el-table .el-scrollbar__bar.is-horizontal{height:6px}.el-table .el-button{min-height:36px}.el-table .el-table__expanded-cell{padding:12px}.el-table__expanded-cell .el-form--inline{display:flex;flex-direction:column}.el-table__expanded-cell .el-form-item{margin-left:0!important;margin-right:0;width:100%!important}.el-pagination{display:grid;gap:10px 0;grid-template-columns:32px minmax(0,max-content) 32px;justify-content:center!important;max-width:100%;white-space:normal;width:100%}.el-pagination .el-pagination__total{grid-area:1/1/2/-1;justify-self:start;margin:0}.el-pagination .el-pagination__sizes{grid-area:1/1/2/-1;justify-self:end;margin:0}.el-pagination .btn-prev{grid-area:2/1;margin:0}.el-pagination .el-pager{grid-area:2/2;margin:0}.el-pagination .btn-next{grid-area:2/3;margin:0}.el-pagination .el-pagination__jump{grid-area:3/1/4/-1;justify-self:center;margin:0}.el-pagination .el-pager li,.el-pagination button{min-width:30px}.access-footer,.crud-footer,.utility-footer{width:100%}.el-overlay-dialog{padding:0 0 env(safe-area-inset-bottom)}.el-dialog{border-radius:14px!important;margin:max(12px,env(safe-area-inset-top)) auto!important;max-width:600px!important;width:calc(100% - 24px)!important}.el-dialog .el-dialog__header{padding:16px 48px 14px 16px!important}.el-dialog .el-dialog__body{overflow-wrap:anywhere;padding:16px!important}.el-dialog .el-dialog__footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 16px 16px!important}.el-dialog__footer .el-button{margin-left:0!important;min-height:40px}.el-dialog__footer .dialog-footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.el-dialog .el-form-item{align-items:stretch;display:flex;flex-direction:column;margin-bottom:20px}.el-dialog .el-form-item__label{height:auto;justify-content:flex-start;line-height:1.5;padding:0 0 6px;width:auto!important}.el-dialog .el-form-item__content{margin-left:0!important;min-width:0}.el-dialog .el-form-item__content>.el-date-editor,.el-dialog .el-form-item__content>.el-input,.el-dialog .el-form-item__content>.el-input-number,.el-dialog .el-form-item__content>.el-select,.el-dialog .el-form-item__content>.el-textarea{min-width:0;width:100%!important}.student-page .apply-form .el-form-item{align-items:stretch;flex-direction:column;margin-bottom:20px}.student-page .apply-form .el-form-item__label{height:auto;justify-content:flex-start;line-height:1.5;padding:0 0 6px;width:auto!important}.student-page .apply-form .el-form-item__content{margin-left:0!important;min-width:0}.el-dialog #div1{width:100%!important}.el-dialog img{max-width:100%}.el-dialog .el-descriptions__table{table-layout:fixed}.el-dialog .el-descriptions__cell{overflow-wrap:anywhere}.el-message-box{max-width:420px;width:calc(100% - 32px)!important}.el-message{max-width:calc(100vw - 24px);min-width:0}.el-input__inner,.el-textarea__inner{font-size:16px}.el-input__wrapper,.el-select__wrapper{min-height:40px}.el-radio-group{flex-wrap:wrap}.el-radio{margin-right:16px}.el-picker-panel.el-date-range-picker{max-width:440px;width:calc(100vw - 24px)}.el-date-range-picker .el-picker-panel__body{max-height:70vh;max-height:70dvh;min-width:0;overflow-y:auto}.el-date-range-picker .el-date-range-picker__content{float:none;padding:12px;width:100%}.el-date-range-picker .el-picker-panel__content{margin:0}.mobile-menu-drawer .el-drawer__header{color:var(--text-title);margin:0;padding:calc(16px + env(safe-area-inset-top)) 18px 12px}.mobile-menu-drawer .el-drawer__body{background:#eef9f7;overflow:hidden;padding:0 0 env(safe-area-inset-bottom)}.mobile-menu-drawer .el-drawer__close-btn{min-height:40px;min-width:40px}.management-page .ai-search-row{width:100%}.management-page .metrics-row{row-gap:14px}.management-page .metrics-row .el-col{flex-basis:50%;max-width:50%}.management-page .ai-panel-header{align-items:flex-start;gap:12px}.management-page .ai-panel-tip{display:block;margin:6px 0 0}}
+/* Shared mobile rules: page-specific layouts stay with their Vue component. */
+.mobile-table-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .shell-main > *,
+  .el-card,
+  .el-card__body,
+  .el-tabs,
+  .el-tab-pane {
+    min-width: 0;
+  }
+  .shell-main .management-page {
+    padding: 12px;
+  }
+  .shell-main .management-page > .el-breadcrumb {
+    margin: 2px 0 14px !important;
+  }
+  .shell-main .management-page > .el-card {
+    margin: 0 0 14px !important;
+    min-height: 0 !important;
+  }
+  .shell-main .crud,
+  .shell-main .access-page,
+  .shell-main .utility-page,
+  .shell-main .worker-page {
+    padding: 12px;
+  }
+  .el-card .el-card__header,
+  .el-card .el-card__body {
+    padding: 16px !important;
+  }
+  .el-breadcrumb {
+    line-height: 1.7;
+  }
+  .el-breadcrumb__item {
+    margin-bottom: 2px;
+  }
+
+  /* A full-width search field followed by evenly spaced actions. */
+  .shell-main .management-search,
+  .shell-main .crud-search,
+  .shell-main .access-search,
+  .shell-main .utility-search,
+  .management-page .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  .management-search > .el-input,
+  .shell-main .crud-input,
+  .access-search > .el-input,
+  .utility-search > .el-input,
+  .management-page .toolbar > .el-input,
+  .management-page .toolbar > .el-select {
+    width: 100% !important;
+    flex: 1 0 100%;
+  }
+  .management-search > .el-button,
+  .management-add .el-button,
+  .crud-search > .el-button,
+  .access-search > .el-button,
+  .utility-search > .el-button {
+    flex: 1;
+    margin: 0 !important;
+    min-height: 40px;
+  }
+  .management-search .management-add {
+    float: none !important;
+  }
+  .shell-main .crud-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .utility-actions .el-button + .el-button,
+  .management-page .toolbar .el-button {
+    margin-left: 0;
+  }
+  .shell-main .worker-page .heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .shell-main .access-hero,
+  .shell-main .utility-hero {
+    padding: 16px;
+  }
+  .access-hero h2,
+  .utility-hero h2 {
+    font-size: 20px;
+  }
+  .shell-main .access-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+  .shell-main .utility-stats {
+    gap: 8px;
+  }
+
+  /* Tables scroll inside their own area; fixed action columns must not cover data. */
+  .mobile-table-hint {
+    display: block;
+    margin: 8px 0;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  .el-table {
+    max-width: 100%;
+  }
+  .el-table .el-table__cell.el-table-fixed-column--left,
+  .el-table .el-table__cell.el-table-fixed-column--right {
+    position: static !important;
+    z-index: auto;
+  }
+  .el-table .el-table-fixed-column--left::before,
+  .el-table .el-table-fixed-column--right::before {
+    display: none;
+  }
+  .el-table .el-scrollbar__bar.is-horizontal {
+    height: 6px;
+  }
+  .el-table .el-button {
+    min-height: 36px;
+  }
+  .el-table .el-table__expanded-cell {
+    padding: 12px;
+  }
+  .el-table__expanded-cell .el-form--inline {
+    display: flex;
+    flex-direction: column;
+  }
+  .el-table__expanded-cell .el-form-item {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0;
+  }
+
+  /* Pagination keeps all controls accessible without widening the page. */
+  .el-pagination {
+    display: grid;
+    grid-template-columns: 32px minmax(0, max-content) 32px;
+    justify-content: center !important;
+    gap: 10px 0;
+    white-space: normal;
+    width: 100%;
+    max-width: 100%;
+  }
+  .el-pagination .el-pagination__total {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: start;
+    margin: 0;
+  }
+  .el-pagination .el-pagination__sizes {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: end;
+    margin: 0;
+  }
+  .el-pagination .btn-prev {
+    grid-area: 2 / 1;
+    margin: 0;
+  }
+  .el-pagination .el-pager {
+    grid-area: 2 / 2;
+    margin: 0;
+  }
+  .el-pagination .btn-next {
+    grid-area: 2 / 3;
+    margin: 0;
+  }
+  .el-pagination .el-pagination__jump {
+    grid-area: 3 / 1 / 4 / -1;
+    justify-self: center;
+    margin: 0;
+  }
+  .el-pagination .el-pager li,
+  .el-pagination button {
+    min-width: 30px;
+  }
+  .crud-footer,
+  .access-footer,
+  .utility-footer {
+    width: 100%;
+  }
+
+  /* Teleported overlays also need viewport constraints. */
+  .el-overlay-dialog {
+    padding: 0 0 env(safe-area-inset-bottom);
+  }
+  .el-dialog {
+    width: calc(100% - 24px) !important;
+    max-width: 600px !important;
+    margin: max(12px, env(safe-area-inset-top)) auto !important;
+    border-radius: 14px !important;
+  }
+  .el-dialog .el-dialog__header {
+    padding: 16px 48px 14px 16px !important;
+  }
+  .el-dialog .el-dialog__body {
+    padding: 16px !important;
+    overflow-wrap: anywhere;
+  }
+  .el-dialog .el-dialog__footer {
+    padding: 12px 16px 16px !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .el-dialog__footer .el-button {
+    margin-left: 0 !important;
+    min-height: 40px;
+  }
+  .el-dialog__footer .dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .el-dialog .el-form-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 20px;
+  }
+  .el-dialog .el-form-item__label {
+    width: auto !important;
+    height: auto;
+    justify-content: flex-start;
+    line-height: 1.5;
+    padding: 0 0 6px;
+  }
+  .el-dialog .el-form-item__content {
+    margin-left: 0 !important;
+    min-width: 0;
+  }
+  .el-dialog .el-form-item__content > .el-input,
+  .el-dialog .el-form-item__content > .el-select,
+  .el-dialog .el-form-item__content > .el-textarea,
+  .el-dialog .el-form-item__content > .el-date-editor,
+  .el-dialog .el-form-item__content > .el-input-number {
+    width: 100% !important;
+    min-width: 0;
+  }
+  .student-page .apply-form .el-form-item {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 20px;
+  }
+  .student-page .apply-form .el-form-item__label {
+    width: auto !important;
+    height: auto;
+    justify-content: flex-start;
+    line-height: 1.5;
+    padding: 0 0 6px;
+  }
+  .student-page .apply-form .el-form-item__content {
+    margin-left: 0 !important;
+    min-width: 0;
+  }
+  .el-dialog #div1 {
+    width: 100% !important;
+  }
+  .el-dialog img {
+    max-width: 100%;
+  }
+  .el-dialog .el-descriptions__table {
+    table-layout: fixed;
+  }
+  .el-dialog .el-descriptions__cell {
+    overflow-wrap: anywhere;
+  }
+  .el-message-box {
+    width: calc(100% - 32px) !important;
+    max-width: 420px;
+  }
+  .el-message {
+    max-width: calc(100vw - 24px);
+    min-width: 0;
+  }
+  .el-input__inner,
+  .el-textarea__inner {
+    font-size: 16px;
+  }
+  .el-input__wrapper,
+  .el-select__wrapper {
+    min-height: 40px;
+  }
+  .el-radio-group {
+    flex-wrap: wrap;
+  }
+  .el-radio {
+    margin-right: 16px;
+  }
+
+  .el-picker-panel.el-date-range-picker {
+    width: calc(100vw - 24px);
+    max-width: 440px;
+  }
+  .el-date-range-picker .el-picker-panel__body {
+    min-width: 0;
+    max-height: 70vh;
+    max-height: 70dvh;
+    overflow-y: auto;
+  }
+  .el-date-range-picker .el-date-range-picker__content {
+    width: 100%;
+    float: none;
+    padding: 12px;
+  }
+  .el-date-range-picker .el-picker-panel__content {
+    margin: 0;
+  }
+
+  .mobile-menu-drawer .el-drawer__header {
+    margin: 0;
+    padding: calc(16px + env(safe-area-inset-top)) 18px 12px;
+    color: var(--text-title);
+  }
+  .mobile-menu-drawer .el-drawer__body {
+    padding: 0 0 env(safe-area-inset-bottom);
+    overflow: hidden;
+    background: #eef9f7;
+  }
+  .mobile-menu-drawer .el-drawer__close-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .management-page .ai-search-row {
+    width: 100%;
+  }
+  .management-page .metrics-row {
+    row-gap: 14px;
+  }
+  .management-page .metrics-row .el-col {
+    max-width: 50%;
+    flex-basis: 50%;
+  }
+  .management-page .ai-panel-header {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .management-page .ai-panel-tip {
+    display: block;
+    margin: 6px 0 0;
+  }
+}

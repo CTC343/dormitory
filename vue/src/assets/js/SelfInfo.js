@@ -1,1 +1,270 @@
-import e from"@/utils/request";import s from"@/components/ChangePasswordDialog.vue";const{ElMessage:i}=require("element-plus");export default{name:"selfInfo",components:{ChangePasswordDialog:s},data(){return{showpassword:!0,image:"",editJudge:!0,disabled:!0,dialogVisible:!1,identity:"",username:"",name:"",gender:"",age:"",phoneNum:"",email:"",targetURL:"",avatar:"",form:{username:"",name:"",gender:"",age:"",phoneNum:"",email:""},rules:{username:[{required:!0,message:"请输入账号",trigger:"blur"},{pattern:/^[a-zA-Z0-9]{4,9}$/,message:"必须由 4 到 9 个字母或数字组成",trigger:"blur"}],name:[{required:!0,message:"请输入姓名",trigger:"blur"},{pattern:/^(?:[\u4E00-\u9FA5·]{2,10})$/,message:"必须由 2 到 10 个汉字组成",trigger:"blur"}],gender:[{required:!0,message:"请选择性别",trigger:"change"}],age:[{required:!0,message:"请输入年龄",trigger:"blur"},{type:"number",message:"年龄必须为数字值",trigger:"blur"},{pattern:/^(1|[1-9]\d?|100)$/,message:"范围：1-100",trigger:"blur"}],phoneNum:[{required:!0,validator:(e,s,i)=>{const t=/^1[3|4|5|6|7|8][0-9]{9}$/;if(!s)return i(new Error("电话号码不能为空"));setTimeout(()=>{Number.isInteger(+s)?t.test(s)?i():i(new Error("电话号码格式不正确")):i(new Error("请输入数字值"))},100)},trigger:"blur"}],email:[{type:"email",message:"请输入正确的邮箱地址",trigger:"blur"}],password:[{validator:(e,s,i)=>this.editJudge?i():s?s.length<6||s.length>32?i(new Error("长度应为 6 到 32 个字符")):void i():i(new Error("请输入密码")),trigger:"blur"}],checkPass:[{validator:(e,s,i)=>{this.editJudge?(console.log("不验证"),i()):(console.log("验证"),s?s!==this.form.password?i(new Error("两次输入密码不一致!")):i():i(new Error("请再次输入密码")))},trigger:"blur"}]},display:{display:"none"},imgDisplay:{display:"none"}}},computed:{infoList(){return"worker"===this.identity?[{label:"账号",value:this.username,icon:"user"},{label:"姓名",value:this.name,icon:"avatar"},{label:"手机号",value:this.phoneNum,icon:"iphone"}]:[{label:"用户名",value:this.username,icon:"user"},{label:"姓名",value:this.name,icon:"avatar"},{label:"性别",value:this.gender,icon:"女"===this.gender?"female":"male"},{label:"年龄",value:String(this.age),icon:"calendar"},{label:"手机号",value:this.phoneNum,icon:"iphone"},{label:"邮箱",value:this.email,icon:"message"}]},identityLabel(){return{stu:"学生",dormManager:"宿管",admin:"管理员",worker:"维修工"}[this.identity]||this.identity},identityClass(){return"role-"+(this.identity||"stu")}},created(){this.load(),this.find(),this.init(this.avatar)},methods:{load(){const e=sessionStorage.getItem("user"),s=sessionStorage.getItem("identity");e&&"null"!==e&&(this.form=JSON.parse(e),this.identity=s?JSON.parse(s):"","stu"===this.identity&&(this.rules={phoneNum:this.rules.phoneNum}),this.username=this.form.username,this.name=this.form.name,this.gender=this.form.gender,this.age=this.form.age,this.phoneNum=this.form.phoneNum,this.email=this.form.email,this.avatar=this.form.avatar)},find(){e.get("/main/loadUserInfo").then(e=>{"0"===e.code&&(window.sessionStorage.setItem("user",JSON.stringify(e.data)),this.load(),this.init(this.avatar))})},Edit(){this.dialogVisible=!0,this.$nextTick(()=>{this.$refs.form.resetFields(),this.form=JSON.parse(sessionStorage.getItem("user"))})},cancel(){this.$refs.form.resetFields(),this.display={display:"none"},this.showpassword=!0,this.editJudge=!0,this.disabled=!0,this.dialogVisible=!1},async save(){this.$refs.form.validate(async s=>{if(s){const s="stu"===this.identity?{username:this.form.username,phoneNum:this.form.phoneNum}:this.form;await e.put("/"+this.identity+"/update",s).then(e=>{"0"===e.code?(i({message:"修改成功",type:"success"}),window.sessionStorage.setItem("user",JSON.stringify(this.form)),this.find(),this.dialogVisible=!1):i({message:e.msg,type:"error"})})}})},EditPass(){this.editJudge?(this.display={display:"flex"},this.showpassword=!1,this.disabled=!1,this.editJudge=!1):(this.display={display:"none"},this.showpassword=!0,this.editJudge=!0,this.disabled=!0)},async init(s){null===s||""===s?(console.log("用户未设置头像"),this.imgDisplay={display:"none"}):(this.imgDisplay={display:"block"},console.log("头像名称："+s),await e.get("/files/initAvatar/"+s).then(e=>{"0"===e.code?this.image=e.data.data:i({message:e.msg,type:"error"})}))},async uploadSuccess(){this.form=JSON.parse(sessionStorage.getItem("user")),await e.post("/files/uploadAvatar/"+this.identity,this.form).then(e=>{"0"===e.code?(i({message:"设置成功",type:"success"}),this.avatar=e.data,console.log("上传成功："+this.avatar),this.find(),this.init(this.avatar)):i({message:e.msg,type:"error"})})}}};
+import request from '@/utils/request';
+import ChangePasswordDialog from '@/components/ChangePasswordDialog.vue';
+
+const { ElMessage } = require('element-plus');
+export default {
+  name: 'selfInfo',
+  components: { ChangePasswordDialog },
+  data() {
+    // 手机号验证
+    const checkPhone = (rule, value, callback) => {
+      const phoneReg = /^1[3|4|5|6|7|8][0-9]{9}$/;
+      if (!value) {
+        return callback(new Error('电话号码不能为空'));
+      }
+      setTimeout(() => {
+        if (!Number.isInteger(+value)) {
+          callback(new Error('请输入数字值'));
+        } else {
+          if (phoneReg.test(value)) {
+            callback();
+          } else {
+            callback(new Error('电话号码格式不正确'));
+          }
+        }
+      }, 100);
+    };
+    const checkPass = (rule, value, callback) => {
+      if (!this.editJudge) {
+        console.log('验证');
+        if (!value) {
+          callback(new Error('请再次输入密码'));
+        } else if (value !== this.form.password) {
+          callback(new Error('两次输入密码不一致!'));
+        } else {
+          callback();
+        }
+      } else {
+        console.log('不验证');
+        callback();
+      }
+    };
+    const checkPassword = (rule, value, callback) => {
+      if (this.editJudge) return callback();
+      if (!value) return callback(new Error('请输入密码'));
+      if (value.length < 6 || value.length > 32) {
+        return callback(new Error('长度应为 6 到 32 个字符'));
+      }
+      callback();
+    };
+    return {
+      showpassword: true,
+      image: '',
+      editJudge: true,
+      disabled: true,
+      dialogVisible: false,
+      identity: '',
+      username: '',
+      name: '',
+      gender: '',
+      age: '',
+      phoneNum: '',
+      email: '',
+      targetURL: '',
+      avatar: '',
+      form: {
+        username: '',
+        name: '',
+        gender: '',
+        age: '',
+        phoneNum: '',
+        email: '',
+      },
+      rules: {
+        username: [
+          { required: true, message: '请输入账号', trigger: 'blur' },
+          {
+            pattern: /^[a-zA-Z0-9]{4,9}$/,
+            message: '必须由 4 到 9 个字母或数字组成',
+            trigger: 'blur',
+          },
+        ],
+        name: [
+          { required: true, message: '请输入姓名', trigger: 'blur' },
+          {
+            pattern: /^(?:[\u4E00-\u9FA5·]{2,10})$/,
+            message: '必须由 2 到 10 个汉字组成',
+            trigger: 'blur',
+          },
+        ],
+        gender: [{ required: true, message: '请选择性别', trigger: 'change' }],
+        age: [
+          { required: true, message: '请输入年龄', trigger: 'blur' },
+          { type: 'number', message: '年龄必须为数字值', trigger: 'blur' },
+          {
+            pattern: /^(1|[1-9]\d?|100)$/,
+            message: '范围：1-100',
+            trigger: 'blur',
+          },
+        ],
+        phoneNum: [{ required: true, validator: checkPhone, trigger: 'blur' }],
+        email: [{ type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }],
+        password: [{ validator: checkPassword, trigger: 'blur' }],
+        checkPass: [{ validator: checkPass, trigger: 'blur' }],
+      },
+      display: {
+        display: 'none',
+      },
+      imgDisplay: {
+        display: 'none',
+      },
+    };
+  },
+  computed: {
+    infoList() {
+      if (this.identity === 'worker')
+        return [
+          { label: '账号', value: this.username, icon: 'user' },
+          { label: '姓名', value: this.name, icon: 'avatar' },
+          { label: '手机号', value: this.phoneNum, icon: 'iphone' },
+        ];
+      return [
+        { label: '用户名', value: this.username, icon: 'user' },
+        { label: '姓名', value: this.name, icon: 'avatar' },
+        { label: '性别', value: this.gender, icon: this.gender === '女' ? 'female' : 'male' },
+        { label: '年龄', value: String(this.age), icon: 'calendar' },
+        { label: '手机号', value: this.phoneNum, icon: 'iphone' },
+        { label: '邮箱', value: this.email, icon: 'message' },
+      ];
+    },
+    identityLabel() {
+      const map = { stu: '学生', dormManager: '宿管', admin: '管理员', worker: '维修工' };
+      return map[this.identity] || this.identity;
+    },
+    identityClass() {
+      return 'role-' + (this.identity || 'stu');
+    },
+  },
+  created() {
+    this.load();
+    this.find();
+    this.init(this.avatar);
+  },
+  methods: {
+    //获取个人信息页面信息
+    load() {
+      const userStr = sessionStorage.getItem('user');
+      const identityStr = sessionStorage.getItem('identity');
+      if (!userStr || userStr === 'null') {
+        return;
+      }
+      this.form = JSON.parse(userStr);
+      this.identity = identityStr ? JSON.parse(identityStr) : '';
+      if (this.identity === 'stu') this.rules = { phoneNum: this.rules.phoneNum };
+      this.username = this.form.username;
+      this.name = this.form.name;
+      this.gender = this.form.gender;
+      this.age = this.form.age;
+      this.phoneNum = this.form.phoneNum;
+      this.email = this.form.email;
+      this.avatar = this.form.avatar;
+    },
+    //查询数据，更新session
+    find() {
+      request.get('/main/loadUserInfo').then((res) => {
+        if (res.code === '0') {
+          window.sessionStorage.setItem('user', JSON.stringify(res.data));
+          this.load();
+          this.init(this.avatar);
+        }
+      });
+    },
+    Edit() {
+      this.dialogVisible = true;
+      this.$nextTick(() => {
+        this.$refs.form.resetFields();
+        this.form = JSON.parse(sessionStorage.getItem('user'));
+      });
+    },
+    cancel() {
+      this.$refs.form.resetFields();
+      this.display = { display: 'none' };
+      this.showpassword = true;
+      this.editJudge = true;
+      this.disabled = true;
+      this.dialogVisible = false;
+    },
+    async save() {
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          //修改
+          const payload =
+            this.identity === 'stu'
+              ? { username: this.form.username, phoneNum: this.form.phoneNum }
+              : this.form;
+          await request.put('/' + this.identity + '/update', payload).then((res) => {
+            if (res.code === '0') {
+              ElMessage({
+                message: '修改成功',
+                type: 'success',
+              });
+              //更新sessionStorage
+              window.sessionStorage.setItem('user', JSON.stringify(this.form));
+              this.find();
+              this.dialogVisible = false;
+            } else {
+              ElMessage({
+                message: res.msg,
+                type: 'error',
+              });
+            }
+          });
+        }
+      });
+    },
+    EditPass() {
+      if (this.editJudge) {
+        this.display = { display: 'flex' };
+        this.showpassword = false;
+        this.disabled = false;
+        this.editJudge = false;
+      } else {
+        this.display = { display: 'none' };
+        this.showpassword = true;
+        this.editJudge = true;
+        this.disabled = true;
+      }
+    },
+    //发送请求，获取头像
+    async init(data) {
+      if (data === null || data === '') {
+        console.log('用户未设置头像');
+        this.imgDisplay = { display: 'none' };
+      } else {
+        this.imgDisplay = { display: 'block' };
+        console.log('头像名称：' + data);
+        await request.get('/files/initAvatar/' + data).then((res) => {
+          if (res.code === '0') {
+            this.image = res.data.data;
+          } else {
+            ElMessage({
+              message: res.msg,
+              type: 'error',
+            });
+          }
+        });
+      }
+    },
+    async uploadSuccess() {
+      this.form = JSON.parse(sessionStorage.getItem('user'));
+      await request.post('/files/uploadAvatar/' + this.identity, this.form).then((res) => {
+        if (res.code === '0') {
+          ElMessage({
+            message: '设置成功',
+            type: 'success',
+          });
+          //获取头像文件名
+          this.avatar = res.data;
+          console.log('上传成功：' + this.avatar);
+          this.find();
+          this.init(this.avatar);
+        } else {
+          ElMessage({
+            message: res.msg,
+            type: 'error',
+          });
+        }
+      });
+    },
+  },
+};

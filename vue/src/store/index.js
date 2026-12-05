@@ -1,1 +1,14 @@
-import{createStore as t}from"vuex";export default t({state:{identity:""},mutations:{setIdentity(t,e){t.identity=e}},actions:{},modules:{}});
+import { createStore } from 'vuex';
+
+export default createStore({
+  state: {
+    identity: '',
+  },
+  mutations: {
+    setIdentity(state, identity) {
+      state.identity = identity;
+    },
+  },
+  actions: {},
+  modules: {},
+});

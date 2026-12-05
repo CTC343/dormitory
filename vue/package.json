@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build"
+    "build": "vue-cli-service build",
+    "format": "prettier --write \"src/**/*.{vue,js,css}\" \"public/index.html\" \"*.js\"",
+    "format:check": "prettier --check \"src/**/*.{vue,js,css}\" \"public/index.html\" \"*.js\""
   },
   "dependencies": {
     "@element-plus/icons-vue": "^0.2.7",
@@ -26,7 +28,8 @@
     "@vue/cli-plugin-vuex": "~5.0.0",
     "@vue/cli-service": "~5.0.0",
     "@vue/compiler-sfc": "^3.0.0",
-    "element": "^0.1.4"
+    "element": "^0.1.4",
+    "prettier": "2.8.8"
   },
   "browserslist": [
     "> 1%",

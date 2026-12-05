@@ -1,1 +1,133 @@
-import{s0 as e,s1 as i,s2 as s,s3 as t,s4 as d}from"@/utils/sharedPageMethods";import r from"@/utils/request";const{ElMessage:a}=require("element-plus");export default{name:"BuildingInfo",components:{},data:()=>({loading:!0,disabled:!1,judge:!1,dialogVisible:!1,search:"",currentPage:1,pageSize:10,total:0,tableData:[],form:{dormBuildId:"",dormBuildName:"",dormBuildDetail:""},rules:{dormBuildId:[{required:!0,message:"请输入编号",trigger:"blur"},{pattern:/^(1|[1-9]\d?|100)$/,message:"范围：1-100",trigger:"blur"}],dormBuildName:[{required:!0,message:"请输入名称",trigger:"blur"}],dormBuildDetail:[{required:!0,message:"请选择楼宇类型",trigger:"change"}]}}),created:e,methods:{load:i("/building"),reset:s("/building"),filterTag:(e,i)=>i.dormBuildDetail===e,add(){this.dialogVisible=!0,this.$nextTick(()=>{this.$refs.form.resetFields(),this.disabled=!1,this.form={},this.judge=!1})},save(){this.$refs.form.validate(e=>{e&&(!1===this.judge?r.post("/building/add",this.form).then(e=>{console.log(e),"0"===e.code?(a({message:"新增成功",type:"success"}),this.search="",this.load(),this.dialogVisible=!1):a({message:e.msg,type:"error"})}):r.put("/building/update",this.form).then(e=>{console.log(e),"0"===e.code?(a({message:"修改成功",type:"success"}),this.search="",this.load(),this.dialogVisible=!1):a({message:e.msg,type:"error"})}))})},cancel(){this.$refs.form.resetFields(),this.dialogVisible=!1},handleEdit:t,handleDelete:d("/building"),handleSizeChange(e){this.pageSize=e,this.load()},handleCurrentChange(e){this.currentPage=e,this.load()}}};
+import {
+  initializePagedView,
+  createPageLoader,
+  createPageResetHandler,
+  editBasicRecord,
+  createDeleteHandler,
+} from '@/utils/sharedPageMethods';
+import request from '@/utils/request';
+const { ElMessage } = require('element-plus');
+export default {
+  name: 'BuildingInfo',
+  components: {},
+  data() {
+    return {
+      loading: true,
+      disabled: false,
+      judge: false,
+      dialogVisible: false,
+      search: '',
+      currentPage: 1,
+      pageSize: 10,
+      total: 0,
+      tableData: [],
+      form: {
+        dormBuildId: '',
+        dormBuildName: '',
+        dormBuildDetail: '',
+      },
+      rules: {
+        dormBuildId: [
+          {
+            required: true,
+            message: '请输入编号',
+            trigger: 'blur',
+          },
+          {
+            pattern: /^(1|[1-9]\d?|100)$/,
+            message: '范围：1-100',
+            trigger: 'blur',
+          },
+        ],
+        dormBuildName: [
+          {
+            required: true,
+            message: '请输入名称',
+            trigger: 'blur',
+          },
+        ],
+        dormBuildDetail: [
+          {
+            required: true,
+            message: '请选择楼宇类型',
+            trigger: 'change',
+          },
+        ],
+      },
+    };
+  },
+  created: initializePagedView,
+  methods: {
+    load: createPageLoader('/building'),
+    reset: createPageResetHandler('/building'),
+    filterTag(value, row) {
+      return row.dormBuildDetail === value;
+    },
+    add() {
+      this.dialogVisible = true;
+      this.$nextTick(() => {
+        this.$refs.form.resetFields();
+        this.disabled = false;
+        this.form = {};
+        this.judge = false;
+      });
+    },
+    save() {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          if (this.judge === false) {
+            request.post('/building/add', this.form).then((res) => {
+              console.log(res);
+              if (res.code === '0') {
+                ElMessage({
+                  message: '新增成功',
+                  type: 'success',
+                });
+                this.search = '';
+                this.load();
+                this.dialogVisible = false;
+              } else {
+                ElMessage({
+                  message: res.msg,
+                  type: 'error',
+                });
+              }
+            });
+          } else {
+            request.put('/building/update', this.form).then((res) => {
+              console.log(res);
+              if (res.code === '0') {
+                ElMessage({
+                  message: '修改成功',
+                  type: 'success',
+                });
+                this.search = '';
+                this.load();
+                this.dialogVisible = false;
+              } else {
+                ElMessage({
+                  message: res.msg,
+                  type: 'error',
+                });
+              }
+            });
+          }
+        }
+      });
+    },
+    cancel() {
+      this.$refs.form.resetFields();
+      this.dialogVisible = false;
+    },
+    handleEdit: editBasicRecord,
+    handleDelete: createDeleteHandler('/building'),
+    handleSizeChange(pageSize) {
+      this.pageSize = pageSize;
+      this.load();
+    },
+    handleCurrentChange(pageNum) {
+      this.currentPage = pageNum;
+      this.load();
+    },
+  },
+};

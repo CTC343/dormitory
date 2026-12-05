@@ -1,1 +1,393 @@
-import{s0 as e,s2 as t,s3 as s}from"@/utils/sharedPageMethods";import r from"@/utils/request";const{ElMessage:i}=require("element-plus");export default{name:"BuildingInfo",components:{},data(){const checkStuNum=(e,t,s)=>{const i=(t??"").toString().trim();i?r.get("/stu/exist/"+i).then(e=>{r.get("/room/judgeHadBed/"+i).then(t=>{"0"===e.code&&"0"===t.code?s():"-1"===e.code&&"0"===t.code?s(new Error(e.msg)):"0"===e.code&&"-1"===t.code?s(new Error(t.msg)):s(new Error("请输入正确的数据"))}).catch(()=>s(new Error("校验失败，请稍后重试")))}).catch(()=>s(new Error("校验失败，请稍后重试"))):s(new Error("请输入学号"))};return{bedNum:0,havePeopleNum:0,loading:!0,disabled:!1,judge:!1,dialogVisible:!1,bedDialog:!1,stuInfoDialog:!1,bedName:"",search:"",currentPage:1,pageSize:10,total:0,tableData:[],form:{dormRoomId:"",dormBuildId:"",floorNum:"",maxCapacity:"",currentCapacity:"",firstBed:"",secondBed:"",thirdBed:"",fourthBed:""},rules:{dormRoomId:[{required:!0,message:"请输入房间号",trigger:"blur"},{pattern:/^[0-9]{3,4}$/,message:"范围：100-9999",trigger:"blur"}],floorNum:[{required:!0,message:"请输入楼层数",trigger:"blur"},{pattern:/^[1-3]$/,message:"范围：1-3",trigger:"blur"}],dormBuildId:[{required:!0,message:"请输入楼宇号数",trigger:"blur"},{pattern:/^[1-4]$/,message:"范围：1-4",trigger:"blur"}],maxCapacity:[{required:!0,message:"请输入房间可住人数",trigger:"blur"},{pattern:/^[1-4]$/,message:"范围：1-4",trigger:"blur"}],currentCapacity:[{required:!0,message:"请输入当前已住人数",trigger:"blur"},{pattern:/^[0-4]$/,message:"范围：0-4",trigger:"blur"}],firstBed:[{validator:checkStuNum,trigger:"blur"}],secondBed:[{validator:checkStuNum,trigger:"blur"}],thirdBed:[{validator:checkStuNum,trigger:"blur"}],fourthBed:[{validator:checkStuNum,trigger:"blur"}]}}},created:e,methods:{async load(){r.get("/room/find",{params:{pageNum:this.currentPage,pageSize:this.pageSize,search:this.search}}).then(e=>{this.tableData=e.data.records,this.total=e.data.total,this.loading=!1})},reset:t("/room"),filterTag:(e,t)=>t.currentCapacity===e,add(){this.dialogVisible=!0,this.$nextTick(()=>{this.$refs.form.resetFields(),this.disabled=!1,this.form={},this.judge=!1})},save(){this.$refs.form.validate(async e=>{e&&(!1===this.judge?r.post("/room/add",this.form).then(e=>{"0"===e.code?(i({message:"新增成功",type:"success"}),this.search="",this.loading=!0,this.load(),this.dialogVisible=!1):i({message:e.msg,type:"error"})}):r.put("/room/update",this.form).then(e=>{"0"===e.code?(i({message:"修改成功",type:"success"}),this.search="",this.load(),this.dialogVisible=!1):i({message:e.msg,type:"error"})}))})},cancel(){this.$refs.form.resetFields(),this.dialogVisible=!1,this.bedDialog=!1,this.stuInfoDialog=!1},handleEdit:s,handleDelete(e){r.delete("/room/delete/"+e).then(e=>{"0"===e.code?(i({message:"删除成功",type:"success"}),this.search="",this.load()):i({message:e.msg,type:"error"})})},calCurrentNum(e){this.havePeopleNum=0;let t=0;null!=e.firstBed&&t++,null!=e.secondBed&&t++,null!=e.thirdBed&&t++,null!=e.fourthBed&&t++,this.havePeopleNum=t},plusIcon(e,t){this.judge=!1,this.bedNum=e,this.calCurrentNum(t),this.bedDialog=!0,this.$nextTick(()=>{this.$refs.form.resetFields(),this.form=JSON.parse(JSON.stringify(t))})},editIcon(e,t){this.judge=!0,this.bedNum=e,this.bedDialog=!0,this.$nextTick(()=>{this.$refs.form.resetFields(),this.form=JSON.parse(JSON.stringify(t))})},detailIcon(e,t){let s="";1===e?s=t.firstBed:2===e?s=t.secondBed:3===e?s=t.thirdBed:4===e&&(s=t.fourthBed),r.get("/stu/exist/"+s).then(e=>{"0"===e.code&&(this.stuInfoDialog=!0,this.$nextTick(()=>{this.$refs.form.resetFields(),this.form=JSON.parse(JSON.stringify(e.data))}))})},addStuBed(){this.$refs.form.validate(e=>{e&&(this.form.currentCapacity=this.havePeopleNum+1,r.put("/room/update",this.form).then(e=>{"0"===e.code?(i({message:"新增成功",type:"success"}),this.search="",this.loading=!0,this.load(),this.bedDialog=!1):i({message:e.msg,type:"error"})}))})},editStuBed(){this.$refs.form.validate(e=>{e&&r.put("/room/update",this.form).then(e=>{"0"===e.code?(i({message:"修改成功",type:"success"}),this.search="",this.loading=!0,this.load(),this.bedDialog=!1):i({message:e.msg,type:"error"})})})},async deleteStuBed(e,t){let s="";1===e?s="first_bed":2===e?s="second_bed":3===e?s="third_bed":4===e&&(s="fourth_bed"),this.calCurrentNum(t),r.delete("/room/delete/"+s+"/"+t.dormRoomId+"/"+this.havePeopleNum).then(e=>{"0"===e.code?(i({message:"删除成功",type:"success"}),this.search="",this.loading=!0,this.load(),this.bedDialog=!1):i({message:e.msg,type:"error"})})},handleSizeChange(e){this.pageSize=e,this.load()},handleCurrentChange(e){this.currentPage=e,this.load()}}};
+import {
+  initializePagedView,
+  createPageResetHandler,
+  editBasicRecord,
+} from '@/utils/sharedPageMethods';
+import request from '@/utils/request';
+const { ElMessage } = require('element-plus');
+export default {
+  name: 'BuildingInfo',
+  components: {},
+  data() {
+    const checkStuNum = (rule, value, callback) => {
+      const stuId = (value ?? '').toString().trim();
+      if (!stuId) {
+        callback(new Error('请输入学号'));
+        return;
+      }
+      request
+        .get('/stu/exist/' + stuId)
+        .then((res) => {
+          request
+            .get('/room/judgeHadBed/' + stuId)
+            .then((result) => {
+              if (res.code === '0' && result.code === '0') {
+                callback();
+              } else if (res.code === '-1' && result.code === '0') {
+                callback(new Error(res.msg));
+              } else if (res.code === '0' && result.code === '-1') {
+                callback(new Error(result.msg));
+              } else {
+                callback(new Error('请输入正确的数据'));
+              }
+            })
+            .catch(() => callback(new Error('校验失败，请稍后重试')));
+        })
+        .catch(() => callback(new Error('校验失败，请稍后重试')));
+    };
+    return {
+      bedNum: 0,
+      havePeopleNum: 0,
+      loading: true,
+      disabled: false,
+      judge: false,
+      dialogVisible: false,
+      bedDialog: false,
+      stuInfoDialog: false,
+      bedName: '',
+      search: '',
+      currentPage: 1,
+      pageSize: 10,
+      total: 0,
+      tableData: [],
+      form: {
+        dormRoomId: '',
+        dormBuildId: '',
+        floorNum: '',
+        maxCapacity: '',
+        currentCapacity: '',
+        firstBed: '',
+        secondBed: '',
+        thirdBed: '',
+        fourthBed: '',
+      },
+      rules: {
+        dormRoomId: [
+          {
+            required: true,
+            message: '请输入房间号',
+            trigger: 'blur',
+          },
+          {
+            pattern: /^[0-9]{3,4}$/,
+            message: '范围：100-9999',
+            trigger: 'blur',
+          },
+        ],
+        floorNum: [
+          {
+            required: true,
+            message: '请输入楼层数',
+            trigger: 'blur',
+          },
+          {
+            pattern: /^[1-3]$/,
+            message: '范围：1-3',
+            trigger: 'blur',
+          },
+        ],
+        dormBuildId: [
+          {
+            required: true,
+            message: '请输入楼宇号数',
+            trigger: 'blur',
+          },
+          {
+            pattern: /^[1-4]$/,
+            message: '范围：1-4',
+            trigger: 'blur',
+          },
+        ],
+        maxCapacity: [
+          {
+            required: true,
+            message: '请输入房间可住人数',
+            trigger: 'blur',
+          },
+          {
+            pattern: /^[1-4]$/,
+            message: '范围：1-4',
+            trigger: 'blur',
+          },
+        ],
+        currentCapacity: [
+          {
+            required: true,
+            message: '请输入当前已住人数',
+            trigger: 'blur',
+          },
+          {
+            pattern: /^[0-4]$/,
+            message: '范围：0-4',
+            trigger: 'blur',
+          },
+        ],
+        firstBed: [
+          {
+            validator: checkStuNum,
+            trigger: 'blur',
+          },
+        ],
+        secondBed: [
+          {
+            validator: checkStuNum,
+            trigger: 'blur',
+          },
+        ],
+        thirdBed: [
+          {
+            validator: checkStuNum,
+            trigger: 'blur',
+          },
+        ],
+        fourthBed: [
+          {
+            validator: checkStuNum,
+            trigger: 'blur',
+          },
+        ],
+      },
+    };
+  },
+  created: initializePagedView,
+  methods: {
+    async load() {
+      request
+        .get('/room/find', {
+          params: {
+            pageNum: this.currentPage,
+            pageSize: this.pageSize,
+            search: this.search,
+          },
+        })
+        .then((res) => {
+          this.tableData = res.data.records;
+          this.total = res.data.total;
+          this.loading = false;
+        });
+    },
+    reset: createPageResetHandler('/room'),
+    filterTag(value, row) {
+      return row.currentCapacity === value;
+    },
+    add() {
+      this.dialogVisible = true;
+      this.$nextTick(() => {
+        this.$refs.form.resetFields();
+        this.disabled = false;
+        this.form = {};
+        this.judge = false;
+      });
+    },
+    save() {
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          if (this.judge === false) {
+            request.post('/room/add', this.form).then((res) => {
+              if (res.code === '0') {
+                ElMessage({
+                  message: '新增成功',
+                  type: 'success',
+                });
+                this.search = '';
+                this.loading = true;
+                this.load();
+                this.dialogVisible = false;
+              } else {
+                ElMessage({
+                  message: res.msg,
+                  type: 'error',
+                });
+              }
+            });
+          } else {
+            request.put('/room/update', this.form).then((res) => {
+              if (res.code === '0') {
+                ElMessage({
+                  message: '修改成功',
+                  type: 'success',
+                });
+                this.search = '';
+                this.load();
+                this.dialogVisible = false;
+              } else {
+                ElMessage({
+                  message: res.msg,
+                  type: 'error',
+                });
+              }
+            });
+          }
+        }
+      });
+    },
+    cancel() {
+      this.$refs.form.resetFields();
+      this.dialogVisible = false;
+      this.bedDialog = false;
+      this.stuInfoDialog = false;
+    },
+    handleEdit: editBasicRecord,
+    handleDelete(dormRoomId) {
+      request.delete('/room/delete/' + dormRoomId).then((res) => {
+        if (res.code === '0') {
+          ElMessage({
+            message: '删除成功',
+            type: 'success',
+          });
+          this.search = '';
+          this.load();
+        } else {
+          ElMessage({
+            message: res.msg,
+            type: 'error',
+          });
+        }
+      });
+    },
+    calCurrentNum(info) {
+      this.havePeopleNum = 0;
+      let roomPeopleNum = 0;
+      if (info.firstBed != null) {
+        roomPeopleNum++;
+      }
+      if (info.secondBed != null) {
+        roomPeopleNum++;
+      }
+      if (info.thirdBed != null) {
+        roomPeopleNum++;
+      }
+      if (info.fourthBed != null) {
+        roomPeopleNum++;
+      }
+      this.havePeopleNum = roomPeopleNum;
+    },
+    plusIcon(num, info) {
+      this.judge = false;
+      this.bedNum = num;
+      this.calCurrentNum(info);
+      this.bedDialog = true;
+      this.$nextTick(() => {
+        this.$refs.form.resetFields();
+        this.form = JSON.parse(JSON.stringify(info));
+      });
+    },
+    editIcon(num, info) {
+      this.judge = true;
+      this.bedNum = num;
+      this.bedDialog = true;
+      this.$nextTick(() => {
+        this.$refs.form.resetFields();
+        this.form = JSON.parse(JSON.stringify(info));
+      });
+    },
+    detailIcon(num, info) {
+      let stu = '';
+      if (num === 1) {
+        stu = info.firstBed;
+      } else if (num === 2) {
+        stu = info.secondBed;
+      } else if (num === 3) {
+        stu = info.thirdBed;
+      } else if (num === 4) {
+        stu = info.fourthBed;
+      }
+      request.get('/stu/exist/' + stu).then((res) => {
+        if (res.code === '0') {
+          this.stuInfoDialog = true;
+          this.$nextTick(() => {
+            this.$refs.form.resetFields();
+            this.form = JSON.parse(JSON.stringify(res.data));
+          });
+        }
+      });
+    },
+    addStuBed() {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          this.form.currentCapacity = this.havePeopleNum + 1;
+          request.put('/room/update', this.form).then((res) => {
+            if (res.code === '0') {
+              ElMessage({
+                message: '新增成功',
+                type: 'success',
+              });
+              this.search = '';
+              this.loading = true;
+              this.load();
+              this.bedDialog = false;
+            } else {
+              ElMessage({
+                message: res.msg,
+                type: 'error',
+              });
+            }
+          });
+        }
+      });
+    },
+    editStuBed() {
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          request.put('/room/update', this.form).then((res) => {
+            if (res.code === '0') {
+              ElMessage({
+                message: '修改成功',
+                type: 'success',
+              });
+              this.search = '';
+              this.loading = true;
+              this.load();
+              this.bedDialog = false;
+            } else {
+              ElMessage({
+                message: res.msg,
+                type: 'error',
+              });
+            }
+          });
+        }
+      });
+    },
+    async deleteStuBed(bedNum, info) {
+      let bedName = '';
+      if (bedNum === 1) {
+        bedName = 'first_bed';
+      } else if (bedNum === 2) {
+        bedName = 'second_bed';
+      } else if (bedNum === 3) {
+        bedName = 'third_bed';
+      } else if (bedNum === 4) {
+        bedName = 'fourth_bed';
+      }
+      this.calCurrentNum(info);
+      request
+        .delete('/room/delete/' + bedName + '/' + info.dormRoomId + '/' + this.havePeopleNum)
+        .then((res) => {
+          if (res.code === '0') {
+            ElMessage({
+              message: '删除成功',
+              type: 'success',
+            });
+            this.search = '';
+            this.loading = true;
+            this.load();
+            this.bedDialog = false;
+          } else {
+            ElMessage({
+              message: res.msg,
+              type: 'error',
+            });
+          }
+        });
+    },
+    handleSizeChange(pageSize) {
+      this.pageSize = pageSize;
+      this.load();
+    },
+    handleCurrentChange(pageNum) {
+      this.currentPage = pageNum;
+      this.load();
+    },
+  },
+};

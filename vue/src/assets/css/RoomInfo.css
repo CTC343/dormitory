@@ -1,1 +1,40 @@
-.demo-table-expand{font-size:0}.demo-table-expand label{color:var(--text-secondary);text-align:center;width:90px}.demo-table-expand .el-form-item{margin-bottom:0;margin-right:0;text-align:center;width:25%}.el-form--inline-icon{align-items:center;display:flex;font-size:16px;gap:6px;margin-left:5px}.el-form--inline-icon>.el-icon{color:var(--text-secondary);cursor:pointer;transition:color .2s}.el-form--inline-icon>.el-icon:hover{color:var(--primary-color)}.item{margin-bottom:0;margin-left:50px;width:20%}
+.demo-table-expand {
+  font-size: 0;
+}
+
+.demo-table-expand label {
+  text-align: center;
+  width: 90px;
+  color: var(--text-secondary);
+}
+
+.demo-table-expand .el-form-item {
+  text-align: center;
+  margin-right: 0;
+  margin-bottom: 0;
+  width: 25%;
+}
+
+.el-form--inline-icon {
+  margin-left: 5px;
+  display: flex;
+  font-size: 16px;
+  align-items: center;
+  gap: 6px;
+}
+
+.el-form--inline-icon > .el-icon {
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.el-form--inline-icon > .el-icon:hover {
+  color: var(--primary-color);
+}
+
+.item {
+  margin-left: 50px;
+  margin-bottom: 0;
+  width: 20%;
+}

@@ -1,5 +1,417 @@
-<template><nav class="sidebar"><div class="sidebar-brand"><div class="brand-icon"><img alt="" src="@/assets/logo-pixel-dorm.png"/></div><div class="brand-text"><span class="brand-name">渭南师范学院</span><span class="brand-sub">Weinan Normal University</span></div></div><el-menu :default-active="$route.path" @select="$emit('navigate')" router class="sidebar-nav" unique-opened background-color="transparent" text-color="rgba(255,255,255,.72)" active-text-color="#ffffff"><el-menu-item v-if="isManager" index="/home" class="nav-item"><el-icon><home-filled/></el-icon><template #title>工作台</template></el-menu-item><div v-if="isManager" class="nav-label">管理</div><el-sub-menu v-if="isManager" index="2"><template #title><el-icon><user/></el-icon><span>用户管理</span></template><el-menu-item v-if="isManager" index="/stuInfo">学生信息</el-menu-item><el-menu-item v-if="judgeIdentity()===2" index="/dormManagerInfo">宿管信息</el-menu-item><el-menu-item v-if="judgeIdentity()===2" index="/workerInfo">维修工信息</el-menu-item></el-sub-menu><el-sub-menu v-if="isManager" index="3"><template #title><el-icon><office-building/></el-icon><span>宿舍管理</span></template><el-menu-item v-if="isManager" index="/buildingInfo">楼宇信息</el-menu-item><el-menu-item v-if="isManager" index="/roomInfo">房间信息</el-menu-item><el-menu-item v-if="isManager" index="/utilityInfo">水电管理</el-menu-item></el-sub-menu><el-sub-menu v-if="isManager" index="4"><template #title><el-icon><document/></el-icon><span>信息管理</span></template><el-menu-item v-if="judgeIdentity()===2" index="/noticeInfo">公告信息</el-menu-item><el-menu-item v-if="isManager" index="/forumManageInfo">帖子管理</el-menu-item><el-menu-item v-if="isManager" index="/repairInfo">报修信息</el-menu-item></el-sub-menu><el-sub-menu v-if="isManager" index="5"><template #title><el-icon><operation/></el-icon><span>申请管理</span></template><el-menu-item v-if="isManager" index="/adjustRoomInfo">调宿申请</el-menu-item></el-sub-menu><el-menu-item v-if="isManager" index="/visitorInfo" class="nav-item"><el-icon><user-filled/></el-icon><template #title>访客管理</template></el-menu-item><el-menu-item v-if="isManager" index="/accessInfo" class="nav-item"><el-icon><connection/></el-icon><template #title>出入管理</template></el-menu-item><div v-if="judgeIdentity()===0" class="nav-label">我的</div><el-menu-item v-if="judgeIdentity()===0" index="/myRoomInfo" class="nav-item"><el-icon><school/></el-icon><template #title>我的宿舍</template></el-menu-item><el-menu-item v-if="judgeIdentity()===0" index="/forumInfo" class="nav-item"><el-icon><chat-line-round/></el-icon><template #title>校园社区</template></el-menu-item><el-menu-item v-if="judgeIdentity()===0" index="/applyChangeRoom" class="nav-item"><el-icon><sort/></el-icon><template #title>申请调宿</template></el-menu-item><el-menu-item v-if="judgeIdentity()===0" index="/applyRepairInfo" class="nav-item"><el-icon><tools/></el-icon><template #title>报修申请</template></el-menu-item><el-menu-item v-if="identity==='worker'" index="/workerWorkbench" class="nav-item"><el-icon><tools/></el-icon><template #title>维修工作台</template></el-menu-item><div class="nav-label">账户</div><el-menu-item index="/selfInfo" class="nav-item"><el-icon><setting/></el-icon><template #title>个人信息</template></el-menu-item></el-menu></nav></template>
+<template>
+  <nav class="sidebar">
+    <!-- logo -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <img
+          alt=""
+          src="@/assets/logo-pixel-dorm.png"
+        />
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">渭南师范学院</span>
+        <span class="brand-sub">WNU</span>
+      </div>
+    </div>
 
-<script>import t from"@/utils/request";import{ElMessage as e}from"element-plus";export default{name:"Aside",emits:["navigate"],data:()=>({user:{},identity:JSON.parse(sessionStorage.getItem("identity")||"null")}),computed:{isManager(){return["admin","dormManager"].includes(this.identity)}},created(){this.init()},methods:{init(){t.get("/main/loadIdentity").then(i=>{"0"!==i.code&&(e({message:"用户会话过期",type:"error"}),sessionStorage.clear(),t.get("/main/signOut")),window.sessionStorage.setItem("identity",JSON.stringify(i.data)),this.identity=i.data}),t.get("/main/loadUserInfo").then(i=>{"0"!==i.code&&(e({message:"用户会话过期",type:"error"}),t.get("/main/signOut"),sessionStorage.clear(),this.$router.replace({path:"/login"})),window.sessionStorage.setItem("user",JSON.stringify(i.data)),this.user=i.data})},judgeIdentity(){return"stu"===this.identity?0:"dormManager"===this.identity?1:"admin"===this.identity?2:-1}}};</script>
+    <!-- navigation -->
+    <el-menu
+      :default-active="$route.path"
+      @select="$emit('navigate')"
+      router
+      class="sidebar-nav"
+      unique-opened
+      background-color="transparent"
+      text-color="rgba(255,255,255,.72)"
+      active-text-color="#ffffff"
+    >
+      <el-menu-item
+        v-if="isManager"
+        index="/home"
+        class="nav-item"
+      >
+        <el-icon><home-filled /></el-icon>
+        <template #title>工作台</template>
+      </el-menu-item>
 
-<style scoped>.sidebar{display:flex;flex-direction:column;height:100%;position:relative;z-index:2}.sidebar:before{background:linear-gradient(180deg,hsla(0,0%,100%,.18),hsla(0,0%,100%,.04));content:"";inset:0;pointer-events:none;position:absolute}.sidebar-brand{border-bottom:1px solid rgba(71,158,170,.16);gap:10px;margin-bottom:4px;padding:16px 14px 14px;position:relative}.brand-icon,.sidebar-brand{align-items:center;display:flex}.brand-icon{background:transparent;border-radius:12px;box-shadow:0 10px 24px rgba(35,183,164,.2);flex-shrink:0;height:42px;justify-content:center;width:42px}.brand-icon img{height:42px;image-rendering:pixelated;object-fit:contain;width:42px}.brand-text{display:flex;flex-direction:column}.brand-name{color:#17323a;font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:0;line-height:1.3}.brand-sub{color:rgba(23,50,58,.56);font-size:10px;font-weight:500;letter-spacing:0;text-transform:uppercase}.sidebar-nav{flex:1;overflow-y:auto;padding:6px 10px}.nav-label{color:rgba(23,50,58,.45);font-size:10px;font-weight:700;letter-spacing:0;padding:16px 12px 5px;text-transform:uppercase}.sidebar-nav :deep(.el-menu-item),.sidebar-nav :deep(.el-sub-menu__title){border-radius:8px;color:rgba(23,50,58,.72)!important;font-size:12px;height:34px;line-height:34px;margin:1px 0;transition:all .2s var(--ease)}.sidebar-nav :deep(.el-menu-item:hover),.sidebar-nav :deep(.el-sub-menu__title:hover){background:rgba(35,183,164,.13)!important;color:#17323a!important}.sidebar-nav :deep(.el-menu-item.is-active){background:rgba(35,183,164,.24)!important;box-shadow:inset 0 0 0 1px rgba(35,183,164,.12),0 8px 18px rgba(35,183,164,.14);color:#0b756a!important;font-weight:600}.sidebar-nav :deep(.el-menu-item.is-active):before{background:var(--accent);border-radius:0 3px 3px 0;content:"";height:18px;left:0;position:absolute;top:50%;transform:translateY(-50%);width:3px}.sidebar-nav :deep(.el-sub-menu .el-menu){padding:4px 0}.sidebar-nav :deep(.el-sub-menu .el-menu-item){font-size:12px;height:32px;line-height:32px;margin:1px 4px;padding-left:40px!important}.sidebar-nav :deep(.el-sub-menu .el-menu-item.is-active){background:var(--sidebar-active)!important}@media (max-width:768px){.sidebar-brand{padding-top:8px}.sidebar-nav :deep(.el-menu-item),.sidebar-nav :deep(.el-sub-menu .el-menu-item),.sidebar-nav :deep(.el-sub-menu__title){font-size:14px;height:44px;line-height:44px}.nav-label{font-size:11px;padding-top:14px}}</style>
+      <div
+        v-if="isManager"
+        class="nav-label"
+        >管理</div
+      >
+
+      <el-sub-menu
+        v-if="isManager"
+        index="2"
+      >
+        <template #title>
+          <el-icon><user /></el-icon>
+          <span>用户管理</span>
+        </template>
+        <el-menu-item
+          v-if="isManager"
+          index="/stuInfo"
+          >学生信息</el-menu-item
+        >
+        <el-menu-item
+          v-if="judgeIdentity() === 2"
+          index="/dormManagerInfo"
+          >宿管信息</el-menu-item
+        >
+        <el-menu-item
+          v-if="judgeIdentity() === 2"
+          index="/workerInfo"
+          >维修工信息</el-menu-item
+        >
+      </el-sub-menu>
+
+      <el-sub-menu
+        v-if="isManager"
+        index="3"
+      >
+        <template #title>
+          <el-icon><office-building /></el-icon>
+          <span>宿舍管理</span>
+        </template>
+        <el-menu-item
+          v-if="isManager"
+          index="/buildingInfo"
+          >楼宇信息</el-menu-item
+        >
+        <el-menu-item
+          v-if="isManager"
+          index="/roomInfo"
+          >房间信息</el-menu-item
+        >
+        <el-menu-item
+          v-if="isManager"
+          index="/utilityInfo"
+          >水电管理</el-menu-item
+        >
+      </el-sub-menu>
+
+      <el-sub-menu
+        v-if="isManager"
+        index="4"
+      >
+        <template #title>
+          <el-icon><document /></el-icon>
+          <span>信息管理</span>
+        </template>
+        <el-menu-item
+          v-if="judgeIdentity() === 2"
+          index="/noticeInfo"
+          >公告信息</el-menu-item
+        >
+        <el-menu-item
+          v-if="isManager"
+          index="/forumManageInfo"
+          >帖子管理</el-menu-item
+        >
+        <el-menu-item
+          v-if="isManager"
+          index="/repairInfo"
+          >报修信息</el-menu-item
+        >
+      </el-sub-menu>
+
+      <el-sub-menu
+        v-if="isManager"
+        index="5"
+      >
+        <template #title>
+          <el-icon><operation /></el-icon>
+          <span>申请管理</span>
+        </template>
+        <el-menu-item
+          v-if="isManager"
+          index="/adjustRoomInfo"
+          >调宿申请</el-menu-item
+        >
+      </el-sub-menu>
+
+      <el-menu-item
+        v-if="isManager"
+        index="/visitorInfo"
+        class="nav-item"
+      >
+        <el-icon><user-filled /></el-icon>
+        <template #title>访客管理</template>
+      </el-menu-item>
+
+      <el-menu-item
+        v-if="isManager"
+        index="/accessInfo"
+        class="nav-item"
+      >
+        <el-icon><connection /></el-icon>
+        <template #title>出入管理</template>
+      </el-menu-item>
+
+      <!-- student menu -->
+      <div
+        v-if="judgeIdentity() === 0"
+        class="nav-label"
+        >我的</div
+      >
+
+      <el-menu-item
+        v-if="judgeIdentity() === 0"
+        index="/myRoomInfo"
+        class="nav-item"
+      >
+        <el-icon><school /></el-icon>
+        <template #title>我的宿舍</template>
+      </el-menu-item>
+      <el-menu-item
+        v-if="judgeIdentity() === 0"
+        index="/forumInfo"
+        class="nav-item"
+      >
+        <el-icon><chat-line-round /></el-icon>
+        <template #title>校园社区</template>
+      </el-menu-item>
+      <el-menu-item
+        v-if="judgeIdentity() === 0"
+        index="/applyChangeRoom"
+        class="nav-item"
+      >
+        <el-icon><sort /></el-icon>
+        <template #title>申请调宿</template>
+      </el-menu-item>
+      <el-menu-item
+        v-if="judgeIdentity() === 0"
+        index="/applyRepairInfo"
+        class="nav-item"
+      >
+        <el-icon><tools /></el-icon>
+        <template #title>报修申请</template>
+      </el-menu-item>
+
+      <el-menu-item
+        v-if="identity === 'worker'"
+        index="/workerWorkbench"
+        class="nav-item"
+        ><el-icon><tools /></el-icon><template #title>维修工作台</template></el-menu-item
+      >
+      <div class="nav-label">账户</div>
+      <el-menu-item
+        index="/selfInfo"
+        class="nav-item"
+      >
+        <el-icon><setting /></el-icon>
+        <template #title>个人信息</template>
+      </el-menu-item>
+    </el-menu>
+  </nav>
+</template>
+
+<script>
+import request from '@/utils/request';
+import { ElMessage } from 'element-plus';
+
+export default {
+  name: 'Aside',
+  emits: ['navigate'],
+  data() {
+    return {
+      user: {},
+      identity: JSON.parse(sessionStorage.getItem('identity') || 'null'),
+    };
+  },
+  computed: {
+    isManager() {
+      return ['admin', 'dormManager'].includes(this.identity);
+    },
+  },
+  created() {
+    this.init();
+  },
+  methods: {
+    init() {
+      request.get('/main/loadIdentity').then((res) => {
+        if (res.code !== '0') {
+          ElMessage({ message: '用户会话过期', type: 'error' });
+          sessionStorage.clear();
+          request.get('/main/signOut');
+        }
+        window.sessionStorage.setItem('identity', JSON.stringify(res.data));
+        this.identity = res.data;
+      });
+      request.get('/main/loadUserInfo').then((result) => {
+        if (result.code !== '0') {
+          ElMessage({ message: '用户会话过期', type: 'error' });
+          request.get('/main/signOut');
+          sessionStorage.clear();
+          this.$router.replace({ path: '/login' });
+        }
+        window.sessionStorage.setItem('user', JSON.stringify(result.data));
+        this.user = result.data;
+      });
+    },
+    judgeIdentity() {
+      if (this.identity === 'stu') return 0;
+      else if (this.identity === 'dormManager') return 1;
+      else if (this.identity === 'admin') return 2;
+      else return -1;
+    },
+  },
+};
+</script>
+
+<style scoped>
+.sidebar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+}
+
+.sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+
+/* —— brand —— */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px 14px;
+  border-bottom: 1px solid rgba(71, 158, 170, 0.16);
+  margin-bottom: 4px;
+  position: relative;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 24px rgba(35, 183, 164, 0.2);
+}
+
+.brand-icon img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  color: #17323a;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.brand-sub {
+  color: rgba(23, 50, 58, 0.56);
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* —— nav —— */
+.sidebar-nav {
+  flex: 1;
+  padding: 6px 10px;
+  overflow-y: auto;
+}
+
+.nav-label {
+  padding: 16px 12px 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: rgba(23, 50, 58, 0.45);
+}
+
+/* menu items */
+.sidebar-nav :deep(.el-menu-item),
+.sidebar-nav :deep(.el-sub-menu__title) {
+  height: 34px;
+  line-height: 34px;
+  margin: 1px 0;
+  border-radius: 8px;
+  transition: all 0.2s var(--ease);
+  font-size: 12px;
+  color: rgba(23, 50, 58, 0.72) !important;
+}
+
+.sidebar-nav :deep(.el-menu-item:hover),
+.sidebar-nav :deep(.el-sub-menu__title:hover) {
+  background: rgba(35, 183, 164, 0.13) !important;
+  color: #17323a !important;
+}
+
+.sidebar-nav :deep(.el-menu-item.is-active) {
+  background: rgba(35, 183, 164, 0.24) !important;
+  color: #0b756a !important;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(35, 183, 164, 0.12), 0 8px 18px rgba(35, 183, 164, 0.14);
+}
+
+/* active indicator bar */
+.sidebar-nav :deep(.el-menu-item.is-active)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+
+/* sub-menu items */
+.sidebar-nav :deep(.el-sub-menu .el-menu) {
+  padding: 4px 0;
+}
+
+.sidebar-nav :deep(.el-sub-menu .el-menu-item) {
+  height: 32px;
+  line-height: 32px;
+  padding-left: 40px !important;
+  font-size: 12px;
+  margin: 1px 4px;
+}
+
+.sidebar-nav :deep(.el-sub-menu .el-menu-item.is-active) {
+  background: var(--sidebar-active) !important;
+}
+@media (max-width: 768px) {
+  .sidebar-brand {
+    padding-top: 8px;
+  }
+  .sidebar-nav :deep(.el-menu-item),
+  .sidebar-nav :deep(.el-sub-menu__title),
+  .sidebar-nav :deep(.el-sub-menu .el-menu-item) {
+    height: 44px;
+    line-height: 44px;
+    font-size: 14px;
+  }
+  .nav-label {
+    font-size: 11px;
+    padding-top: 14px;
+  }
+}
+</style>

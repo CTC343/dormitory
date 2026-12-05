@@ -1,1 +1,5 @@
-import t from"@/utils/request";export function executeAssistant(e){return t.post("/assistant/execute",e)}
+import request from '@/utils/request';
+
+export function executeAssistant(payload) {
+  return request.post('/assistant/execute', payload);
+}

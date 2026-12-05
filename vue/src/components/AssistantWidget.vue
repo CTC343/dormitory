@@ -1,5 +1,497 @@
-<template><div class="assistant-root" :class="{'is-open':open}"><transition name="assistant-panel"><section v-if="open" id="assistant-panel" class="assistant-panel" aria-label="AI 小助手"><header class="assistant-head"><div><strong>AI 小助手</strong><span>混合智能助手</span></div><el-button circle link :icon="'Close'" aria-label="关闭 AI 小助手" @click="open=false"/></header><div ref="messagesBox" class="assistant-messages"><div v-for="(item, index) in messages" :key="index" class="assistant-message" :class="'is-'+item.role"><div class="message-bubble"><p>{{item.text}}</p><div v-if="item.results&amp;&amp;item.results.length" class="result-list"><button v-for="result in item.results" :key="result.module+result.title" type="button" class="result-card" @click="goRoute(result.route)"><strong>{{result.title}}</strong><span>{{result.description}}</span></button></div><div v-if="item.actions&amp;&amp;item.actions.length" class="action-list"><el-button v-for="(action, actionIndex) in item.actions" :key="action.type+action.route+actionIndex" size="small" type="primary" plain @click="runAction(action)">{{action.label}}</el-button></div></div></div></div><div class="assistant-suggestions"><button v-for="tip in tips" :key="tip" type="button" @click="send(tip)">{{tip}}</button></div><footer class="assistant-input"><el-input v-model="draft" placeholder="例如：查张三 / 新增公告：今晚停水" clearable :disabled="loading" @keyup.enter="send()"/><el-button type="primary" :loading="loading" :icon="'Promotion'" @click="send()">发送</el-button></footer></section></transition><button class="assistant-fab" type="button" :aria-expanded="open" aria-controls="assistant-panel" :aria-label="open?'关闭 AI 小助手':'打开 AI 小助手'" @click="open=!open"><el-icon :size="24"><service/></el-icon><span v-if="!open">AI</span></button></div></template>
+<template>
+  <div
+    class="assistant-root"
+    :class="{ 'is-open': open }"
+  >
+    <transition name="assistant-panel">
+      <section
+        v-if="open"
+        id="assistant-panel"
+        class="assistant-panel"
+        aria-label="AI 小助手"
+      >
+        <header class="assistant-head">
+          <div>
+            <strong>AI 小助手</strong>
+            <span>混合智能助手</span>
+          </div>
+          <el-button
+            circle
+            link
+            :icon="'Close'"
+            aria-label="关闭 AI 小助手"
+            @click="open = false"
+          />
+        </header>
 
-<script>import{ElMessage as t}from"element-plus";import{executeAssistant as s}from"@/utils/assistant";import{emitAssistantAction as e}from"@/utils/assistantBridge";export default{name:"AssistantWidget",data:()=>({open:!1,loading:!1,draft:"",tips:["查张三","3号楼空床位","最近晚归告警","新增公告：今晚停水"],messages:[{role:"assistant",text:"我可以帮你快速查询、跳转页面，或生成需要你确认保存的表单草稿。",results:[],actions:[]}]}),methods:{async send(t){const e=(t||this.draft||"").trim();if(e&&!this.loading){this.draft="",this.messages.push({role:"user",text:e}),this.loading=!0,this.scrollBottom();try{const t=await s({message:e,currentPath:this.$route.path,pageContext:{routeName:this.$route.name}});if("0"===t.code){const s=t.data||{};this.messages.push({role:"assistant",text:s.message||"已处理。",results:s.results||[],actions:s.actions||[]})}else this.messages.push({role:"assistant",text:t.msg||"助手暂时不可用。"})}catch(t){this.messages.push({role:"assistant",text:"请求失败，请稍后再试。"})}finally{this.loading=!1,this.scrollBottom()}}},async runAction(s){s&&s.route&&("navigate"!==s.type?(await this.goRoute(s.route),this.$nextTick(()=>{setTimeout(()=>{e(s.route,s)||t({message:"已打开页面，请在当前页面手动处理。",type:"info"})},120)})):await this.goRoute(s.route))},async goRoute(t){t&&this.$route.path!==t&&await this.$router.push(t),t&&window.matchMedia("(max-width: 768px)").matches&&(this.open=!1)},scrollBottom(){this.$nextTick(()=>{const t=this.$refs.messagesBox;t&&(t.scrollTop=t.scrollHeight)})}}};</script>
+        <div
+          ref="messagesBox"
+          class="assistant-messages"
+        >
+          <div
+            v-for="(item, index) in messages"
+            :key="index"
+            class="assistant-message"
+            :class="'is-' + item.role"
+          >
+            <div class="message-bubble">
+              <p>{{ item.text }}</p>
+              <div
+                v-if="item.results && item.results.length"
+                class="result-list"
+              >
+                <button
+                  v-for="result in item.results"
+                  :key="result.module + result.title"
+                  type="button"
+                  class="result-card"
+                  @click="goRoute(result.route)"
+                >
+                  <strong>{{ result.title }}</strong>
+                  <span>{{ result.description }}</span>
+                </button>
+              </div>
+              <div
+                v-if="item.actions && item.actions.length"
+                class="action-list"
+              >
+                <el-button
+                  v-for="(action, actionIndex) in item.actions"
+                  :key="action.type + action.route + actionIndex"
+                  size="small"
+                  type="primary"
+                  plain
+                  @click="runAction(action)"
+                >
+                  {{ action.label }}
+                </el-button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-<style scoped>.assistant-root{bottom:22px;position:fixed;right:22px;z-index:3000}.assistant-fab{background:linear-gradient(135deg,#23b7a4,#4e9df6);border:0;border-radius:50%;box-shadow:0 14px 34px rgba(35,183,164,.34);color:#fff;cursor:pointer;display:grid;height:58px;place-items:center;width:58px}.assistant-fab span{font-size:11px;font-weight:800;line-height:1}.assistant-panel{backdrop-filter:blur(16px);background:hsla(0,0%,100%,.96);border:1px solid rgba(85,145,158,.18);border-radius:8px;bottom:72px;box-shadow:0 22px 54px rgba(20,83,92,.18);display:flex;flex-direction:column;height:min(620px,calc(100vh - 110px));overflow:hidden;position:absolute;right:0;width:min(390px,calc(100vw - 28px))}.assistant-head{align-items:center;background:linear-gradient(180deg,rgba(234,249,245,.95),hsla(0,0%,100%,.92));border-bottom:1px solid var(--border-light);display:flex;height:58px;justify-content:space-between;padding:10px 12px 10px 16px}.assistant-head span,.assistant-head strong{display:block}.assistant-head strong{color:var(--text-title);font-size:15px}.assistant-head span{color:var(--text-muted);font-size:12px}.assistant-messages{display:flex;flex:1;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;padding:14px}.assistant-message{display:flex}.assistant-message.is-user{justify-content:flex-end}.message-bubble{background:#f7fcff;border:1px solid rgba(85,145,158,.12);border-radius:8px;color:#111;font-size:13px;line-height:1.55;max-width:88%;overflow-wrap:anywhere;padding:10px 12px}.is-user .message-bubble{background:var(--accent);border-color:var(--accent);color:#fff}.message-bubble p{margin:0}.action-list,.result-list{margin-top:9px}.result-list{display:grid;gap:7px}.result-card{background:hsla(0,0%,100%,.92);border:1px solid rgba(35,183,164,.18);border-radius:6px;cursor:pointer;padding:8px;text-align:left;width:100%}.result-card span,.result-card strong{display:block}.result-card strong{color:#111;font-size:13px}.result-card span{color:#111;font-size:12px;margin-top:2px}.action-list{align-items:center;display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.action-list :deep(.el-button){color:#111!important;justify-content:center;margin-left:0!important;min-width:0;width:100%}.action-list :deep(.el-button+.el-button){margin-left:0!important}.assistant-suggestions{border-top:1px solid rgba(85,145,158,.1);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}.assistant-suggestions button{background:rgba(35,183,164,.08);border:1px solid rgba(35,183,164,.22);border-radius:6px;color:#0b756a;cursor:pointer;flex:0 0 auto;font-size:12px;padding:5px 8px}.assistant-input{border-top:1px solid var(--border-light);display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;padding:12px}.assistant-panel-enter-active,.assistant-panel-leave-active{transition:opacity .18s var(--ease),transform .18s var(--ease)}.assistant-panel-enter-from,.assistant-panel-leave-to{opacity:0;transform:translateY(10px)}@media (max-width:768px){.assistant-root{bottom:calc(76px + env(safe-area-inset-bottom));right:16px;z-index:1900}.assistant-fab{box-shadow:0 6px 20px rgba(35,183,164,.28);height:48px;width:48px}.is-open .assistant-fab{visibility:hidden}.assistant-panel{background:#fff;border-radius:16px;bottom:calc(76px + env(safe-area-inset-bottom));height:min(620px,calc(100vh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));height:min(620px,calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));left:12px;position:fixed;right:12px;width:auto}.assistant-head,.assistant-input,.assistant-suggestions{flex-shrink:0}.assistant-head{min-height:58px}.assistant-head :deep(.el-button){height:44px;width:44px}.assistant-messages{padding:12px}.message-bubble{font-size:14px;max-width:94%}.assistant-suggestions button{min-height:36px}.assistant-input{gap:6px;padding:10px}.assistant-input :deep(.el-input__inner){font-size:16px}.assistant-input :deep(.el-button){min-height:44px;padding:0 12px}.action-list{grid-template-columns:minmax(0,1fr)}.action-list :deep(.el-button){height:auto;min-height:40px;padding:8px;white-space:normal}}@media (max-width:768px) and (max-height:540px){.assistant-panel{height:calc(100vh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.assistant-suggestions{display:none}}</style>
+        <div class="assistant-suggestions">
+          <button
+            v-for="tip in tips"
+            :key="tip"
+            type="button"
+            @click="send(tip)"
+            >{{ tip }}</button
+          >
+        </div>
+
+        <footer class="assistant-input">
+          <el-input
+            v-model="draft"
+            placeholder="例如：查张三 / 新增公告：今晚停水"
+            clearable
+            :disabled="loading"
+            @keyup.enter="send()"
+          />
+          <el-button
+            type="primary"
+            :loading="loading"
+            :icon="'Promotion'"
+            @click="send()"
+            >发送</el-button
+          >
+        </footer>
+      </section>
+    </transition>
+
+    <button
+      class="assistant-fab"
+      type="button"
+      :aria-expanded="open"
+      aria-controls="assistant-panel"
+      :aria-label="open ? '关闭 AI 小助手' : '打开 AI 小助手'"
+      @click="open = !open"
+    >
+      <el-icon :size="24"><service /></el-icon>
+      <span v-if="!open">AI</span>
+    </button>
+  </div>
+</template>
+
+<script>
+import { ElMessage } from 'element-plus';
+import { executeAssistant } from '@/utils/assistant';
+import { emitAssistantAction } from '@/utils/assistantBridge';
+
+export default {
+  name: 'AssistantWidget',
+  data() {
+    return {
+      open: false,
+      loading: false,
+      draft: '',
+      tips: ['查张三', '3号楼空床位', '最近晚归告警', '新增公告：今晚停水'],
+      messages: [
+        {
+          role: 'assistant',
+          text: '我可以帮你快速查询、跳转页面，或生成需要你确认保存的表单草稿。',
+          results: [],
+          actions: [],
+        },
+      ],
+    };
+  },
+  methods: {
+    async send(preset) {
+      const text = (preset || this.draft || '').trim();
+      if (!text || this.loading) {
+        return;
+      }
+      this.draft = '';
+      this.messages.push({ role: 'user', text });
+      this.loading = true;
+      this.scrollBottom();
+      try {
+        const res = await executeAssistant({
+          message: text,
+          currentPath: this.$route.path,
+          pageContext: { routeName: this.$route.name },
+        });
+        if (res.code === '0') {
+          const data = res.data || {};
+          this.messages.push({
+            role: 'assistant',
+            text: data.message || '已处理。',
+            results: data.results || [],
+            actions: data.actions || [],
+          });
+        } else {
+          this.messages.push({ role: 'assistant', text: res.msg || '助手暂时不可用。' });
+        }
+      } catch (error) {
+        this.messages.push({ role: 'assistant', text: '请求失败，请稍后再试。' });
+      } finally {
+        this.loading = false;
+        this.scrollBottom();
+      }
+    },
+    async runAction(action) {
+      if (!action || !action.route) {
+        return;
+      }
+      if (action.type === 'navigate') {
+        await this.goRoute(action.route);
+        return;
+      }
+      await this.goRoute(action.route);
+      this.$nextTick(() => {
+        setTimeout(() => {
+          const handled = emitAssistantAction(action.route, action);
+          if (!handled) {
+            ElMessage({ message: '已打开页面，请在当前页面手动处理。', type: 'info' });
+          }
+        }, 120);
+      });
+    },
+    async goRoute(route) {
+      if (route && this.$route.path !== route) {
+        await this.$router.push(route);
+      }
+      if (route && window.matchMedia('(max-width: 768px)').matches) this.open = false;
+    },
+    scrollBottom() {
+      this.$nextTick(() => {
+        const box = this.$refs.messagesBox;
+        if (box) {
+          box.scrollTop = box.scrollHeight;
+        }
+      });
+    },
+  },
+};
+</script>
+
+<style scoped>
+.assistant-root {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 3000;
+}
+
+.assistant-fab {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #23b7a4, #4e9df6);
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(35, 183, 164, 0.34);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.assistant-fab span {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.assistant-panel {
+  position: absolute;
+  right: 0;
+  bottom: 72px;
+  width: min(390px, calc(100vw - 28px));
+  height: min(620px, calc(100vh - 110px));
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(85, 145, 158, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 22px 54px rgba(20, 83, 92, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(16px);
+}
+
+.assistant-head {
+  height: 58px;
+  padding: 10px 12px 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+  background: linear-gradient(180deg, rgba(234, 249, 245, 0.95), rgba(255, 255, 255, 0.92));
+}
+
+.assistant-head strong,
+.assistant-head span {
+  display: block;
+}
+
+.assistant-head strong {
+  color: var(--text-title);
+  font-size: 15px;
+}
+
+.assistant-head span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.assistant-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assistant-message {
+  display: flex;
+}
+
+.assistant-message.is-user {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  overflow-wrap: anywhere;
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f7fcff;
+  color: #111;
+  font-size: 13px;
+  line-height: 1.55;
+  border: 1px solid rgba(85, 145, 158, 0.12);
+}
+
+.is-user .message-bubble {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.message-bubble p {
+  margin: 0;
+}
+
+.result-list,
+.action-list {
+  margin-top: 9px;
+}
+
+.result-list {
+  display: grid;
+  gap: 7px;
+}
+
+.result-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(35, 183, 164, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.result-card strong,
+.result-card span {
+  display: block;
+}
+
+.result-card strong {
+  color: #111;
+  font-size: 13px;
+}
+
+.result-card span {
+  color: #111;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.action-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+}
+
+.action-list :deep(.el-button) {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0 !important;
+  justify-content: center;
+  color: #111 !important;
+}
+
+.action-list :deep(.el-button + .el-button) {
+  margin-left: 0 !important;
+}
+
+.assistant-suggestions {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(85, 145, 158, 0.1);
+}
+
+.assistant-suggestions button {
+  flex: 0 0 auto;
+  border: 1px solid rgba(35, 183, 164, 0.22);
+  background: rgba(35, 183, 164, 0.08);
+  color: #0b756a;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.assistant-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.assistant-panel-enter-active,
+.assistant-panel-leave-active {
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.assistant-panel-enter-from,
+.assistant-panel-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (max-width: 768px) {
+  .assistant-root {
+    right: 16px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 1900;
+  }
+
+  .assistant-fab {
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 6px 20px rgba(35, 183, 164, 0.28);
+  }
+  .is-open .assistant-fab {
+    visibility: hidden;
+  }
+
+  .assistant-panel {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: auto;
+    height: min(
+      620px,
+      calc(100vh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+    );
+    height: min(
+      620px,
+      calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+    );
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .assistant-head,
+  .assistant-suggestions,
+  .assistant-input {
+    flex-shrink: 0;
+  }
+  .assistant-head {
+    min-height: 58px;
+  }
+  .assistant-head :deep(.el-button) {
+    width: 44px;
+    height: 44px;
+  }
+  .assistant-messages {
+    padding: 12px;
+  }
+  .message-bubble {
+    max-width: 94%;
+    font-size: 14px;
+  }
+  .assistant-suggestions button {
+    min-height: 36px;
+  }
+  .assistant-input {
+    padding: 10px;
+    gap: 6px;
+  }
+  .assistant-input :deep(.el-input__inner) {
+    font-size: 16px;
+  }
+  .assistant-input :deep(.el-button) {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+  .action-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .action-list :deep(.el-button) {
+    height: auto;
+    min-height: 40px;
+    white-space: normal;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 768px) and (max-height: 540px) {
+  .assistant-panel {
+    height: calc(100vh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    height: calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .assistant-suggestions {
+    display: none;
+  }
+}
+</style>

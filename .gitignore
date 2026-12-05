@@ -1,0 +1,77 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Superpowers scratch ###
+.superpowers/
+
+### Vue ###
+vue/node_modules/
+vue/dist/
+
+### Local runtime data ###
+.python311/
+.venv/
+.venv311/
+Dormitory_business/data/
+.env.local
+logs/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Release: runtime files only ###
+/.archify/
+/.github/
+/docx-work/
+/杂项/
+*.doc
+*.docx
+*.pdf
+*.bak*
+~$*
+/*学习路线*
+/doc/*
+!/doc/*.sql
+/ai-service/evaluation/
+/ai-service/tests/
+/ai-service/pytest.ini
+/Dormitory_business/src/test/
+/Dormitory_business/springboot/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example

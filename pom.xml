@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  聚合(aggregator)POM —— 2026-09-22 由 Hermes 添加（用户要求：让 IDEA 项目树里能直接 Run）
+
+  它唯一的作用：让 IntelliJ IDEA 把「dormitory-management-system-master」这个
+  目录识别成一个 Maven 项目，从而自动导入下面的 Dormitory_business 模块。
+  导入之后 —— src/main/java 才会被标成源码根（蓝色），
+  右键 SpringbootApplication.java 才会出现 Run，代码也才有提示和 Ctrl 跳转。
+
+  它【不参与编译】：
+    - 没有 <parent>，不和 Dormitory_business 建立继承关系
+    - 只是把子模块"列进来"，<packaging>pom</packaging> 不产出任何 jar
+    - run-backend.bat 依旧在 Dormitory_business 目录里跑 mvn，完全不受影响
+
+  不想要了 = 直接删掉本文件即可，IDEA 只是又变回"普通文件夹"。
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cn.for</groupId>
+    <artifactId>dormitory-management-system</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>dormitory-management-system</name>
+
+    <modules>
+        <module>Dormitory_business</module>
+    </modules>
+</project>

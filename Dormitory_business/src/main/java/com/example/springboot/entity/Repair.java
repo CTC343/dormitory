@@ -1,0 +1,58 @@
+package com.example.springboot.entity;
+
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * 报修单
+ */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+
+@TableName(value = "repair")
+public class Repair {
+    @TableField("before_photo")
+    private String beforePhoto;
+    @TableField("after_photo")
+    private String afterPhoto;
+    @TableField("handled_by")
+    private String handledBy;
+
+    @TableId(value = "id")
+    private Integer id;
+    @TableField("repairer")
+    private String repairer;
+    @TableField("dormbuild_id")
+    private int dormBuildId;
+    @TableField("dormroom_id")
+    private int dormRoomId;
+    @TableField("title")
+    private String title;
+    @TableField("content")
+    private String content;
+    @TableField("state")
+    private String state;
+    @TableField("order_buildtime")
+    private String orderBuildTime;
+    @TableField("order_finishtime")
+    private String orderFinishTime;
+    @TableField("ai_request_id")
+    private String aiRequestId;
+    @TableField("ai_assisted")
+    private Integer aiAssisted;
+    @TableField("ai_category")
+    private String aiCategory;
+    @TableField("ai_urgency")
+    private String aiUrgency;
+    @TableField("ai_department")
+    private String aiDepartment;
+    @TableField("human_confirmed_by")
+    private String humanConfirmedBy;
+    @TableField("human_confirmed_at")
+    private String humanConfirmedAt;
+}

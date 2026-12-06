@@ -183,7 +183,7 @@ export default {
 
 .shell-main {
   padding: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.64)),
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.18)),
     url('~@/assets/images/campus-bg.jpg') center / cover no-repeat;
   overflow-y: auto;
   flex: 1;
@@ -235,7 +235,6 @@ export default {
   }
   .shell-main {
     padding-bottom: 76px;
-    background: #f1f8f7;
   }
 }
 </style>

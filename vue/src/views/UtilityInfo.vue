@@ -519,7 +519,7 @@ export default {
 .utility-stat {
   padding: 16px 18px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--work-surface);
   box-shadow: var(--shadow-card);
 }
 

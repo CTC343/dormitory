@@ -258,7 +258,7 @@
   padding: 16px;
   border: 1px solid rgba(215, 236, 234, 0.9);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.74);
+  background: var(--work-surface-nested);
 }
 
 .summary-item .el-icon {
@@ -282,7 +282,7 @@
 
 .summary-item.utility-item {
   border-color: rgba(64, 158, 255, 0.18);
-  background: rgba(245, 251, 255, 0.82);
+  background: rgba(245, 251, 255, 0.32);
 }
 
 .summary-item.utility-item .el-icon {
@@ -292,7 +292,7 @@
 
 .summary-item.water {
   border-color: rgba(35, 183, 164, 0.2);
-  background: rgba(242, 253, 250, 0.82);
+  background: rgba(242, 253, 250, 0.32);
 }
 
 .summary-item.water .el-icon {
@@ -336,7 +336,7 @@
   padding: 16px;
   border: 1px solid rgba(215, 236, 234, 0.9);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--work-surface-nested);
 }
 
 .bed-card.is-mine {

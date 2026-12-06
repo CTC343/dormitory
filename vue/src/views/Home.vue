@@ -149,7 +149,7 @@
 .command-home {
   min-height: 100%;
   padding: 18px 20px 24px;
-  background: linear-gradient(180deg, rgba(244, 252, 255, 0.82), rgba(249, 253, 252, 0.52));
+  background: transparent;
 }
 
 .kpi-grid {
@@ -164,7 +164,7 @@
   border: 1px solid rgba(85, 145, 158, 0.16);
   border-radius: 8px;
   padding: 14px 12px;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--work-surface);
   box-shadow: 0 10px 24px rgba(38, 94, 105, 0.08);
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr);

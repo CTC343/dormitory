@@ -149,6 +149,92 @@ body {
   line-height: 1.35;
 }
 
+/* 工作区只调整底色透明度，文字和操作控件保持不透明。 */
+.shell-main {
+  --work-surface: rgba(255, 255, 255, 0.7);
+  --work-surface-nested: rgba(255, 255, 255, 0.24);
+  --work-table-cell: rgba(255, 255, 255, 0.08);
+  --work-table-header: rgba(234, 249, 245, 0.96);
+  --work-table-hover: rgba(218, 244, 236, 0.78);
+  --bg-card: var(--work-surface);
+  --bg-page: transparent;
+  --text-muted: #5f7982;
+}
+
+.shell-main .el-card {
+  background: var(--work-surface) !important;
+  backdrop-filter: blur(2px);
+}
+
+/* 避免嵌套卡片叠加后又变成一整块白底。 */
+.shell-main .el-card .el-card,
+.shell-main .el-tabs--border-card .el-card {
+  background: var(--work-surface-nested) !important;
+  backdrop-filter: none;
+}
+
+.shell-main .el-tabs--border-card {
+  background: var(--work-surface);
+}
+
+.shell-main .el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-border-color: rgba(195, 219, 214, 0.8);
+  --el-table-header-bg-color: var(--work-table-header);
+  --el-table-row-hover-bg-color: var(--work-table-hover);
+  --el-table-current-row-bg-color: rgba(215, 242, 234, 0.88);
+  --el-table-expanded-cell-bg-color: rgba(255, 255, 255, 0.9);
+}
+
+.shell-main .el-table th.el-table__cell {
+  background: var(--work-table-header) !important;
+}
+
+.shell-main .el-table td.el-table__cell {
+  background: var(--work-table-cell);
+}
+
+.shell-main .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: rgba(237, 248, 245, 0.3);
+}
+
+.shell-main .el-table .el-table__body tr:hover > td,
+.shell-main .el-table .el-table__body tr.hover-row > td {
+  background: var(--work-table-hover) !important;
+}
+
+.shell-main .el-table .el-table__body tr.current-row > td {
+  background: var(--el-table-current-row-bg-color) !important;
+}
+
+/* 固定列保留实一些的底色，横向滚动时不会与后面的文字重叠。 */
+.shell-main .el-table .el-table__body td.el-table__cell.el-table-fixed-column--left,
+.shell-main .el-table .el-table__body td.el-table__cell.el-table-fixed-column--right {
+  background: rgba(248, 253, 252, 0.97) !important;
+}
+
+.shell-main .el-table .el-table__body tr:hover > td.el-table-fixed-column--left,
+.shell-main .el-table .el-table__body tr:hover > td.el-table-fixed-column--right {
+  background: rgba(218, 244, 236, 0.97) !important;
+}
+
+.shell-main .el-table td.el-table__expanded-cell {
+  background: var(--el-table-expanded-cell-bg-color) !important;
+}
+
+.shell-main .el-descriptions__body {
+  background: transparent;
+}
+
+.shell-main .el-descriptions__label.is-bordered-label {
+  background: rgba(237, 248, 245, 0.9);
+}
+
+.shell-main .el-descriptions__content.is-bordered-content {
+  background: var(--work-surface-nested);
+}
+
 /* —— dialogs —— */
 .el-dialog {
   border-radius: var(--r-xl) !important;

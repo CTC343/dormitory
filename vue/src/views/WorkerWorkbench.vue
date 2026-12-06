@@ -363,7 +363,7 @@ h2 {
   padding: 22px;
   border: 1px solid #d7ecea;
   border-radius: 16px;
-  background: #fff;
+  background: var(--work-surface);
   text-align: left;
   color: var(--text-primary);
   cursor: pointer;

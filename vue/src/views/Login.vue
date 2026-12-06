@@ -351,14 +351,14 @@
     display: block;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--bg-page);
+    background: url('~@/assets/images/campus-bg-mobile.jpg') center / cover no-repeat;
     padding-bottom: env(safe-area-inset-bottom);
   }
 
   .login-art {
     width: 100%;
     padding-top: env(safe-area-inset-top);
-    background: linear-gradient(135deg, #123b48, #176b70);
+    background: transparent;
   }
 
   .art-content {
@@ -387,6 +387,7 @@
     font-size: 20px;
     letter-spacing: 0;
     margin: 0;
+    color: var(--text-title);
   }
   .art-footer {
     display: none;
@@ -394,7 +395,7 @@
   .art-content p {
     font-size: 12px;
     letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--text-body);
   }
 
   .login-form-side {
@@ -402,12 +403,13 @@
     max-width: 440px;
     margin: 0 auto;
     padding: 24px 16px;
+    background: transparent;
   }
 
   .login-card {
     max-width: none;
     padding: 24px 20px;
-    background: var(--bg-card);
+    background: rgba(255, 255, 255, 0.84);
     border: 1px solid var(--border-light);
     border-radius: 18px;
     box-shadow: var(--shadow-sm);

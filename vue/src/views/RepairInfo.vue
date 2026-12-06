@@ -624,4 +624,22 @@
 .repair-edit-form :deep(.el-date-editor) {
   width: 100%;
 }
+
+@media (max-width: 768px) {
+  .ai-search-row {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .ai-search-row > .el-input {
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+
+  .ai-search-row > .el-button {
+    min-height: 40px;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+}
 </style>

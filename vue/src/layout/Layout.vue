@@ -39,6 +39,7 @@
     <nav
       v-if="isMobile"
       class="mobile-nav"
+      :class="{ 'has-assistant': identity !== 'worker' }"
       aria-label="常用导航"
     >
       <router-link
@@ -216,6 +217,9 @@ export default {
   font-size: 11px;
   border-radius: 10px;
 }
+.mobile-nav.has-assistant {
+  padding-right: 80px;
+}
 .mobile-nav a.router-link-active {
   color: #087a6b;
   background: var(--accent-light);
@@ -226,15 +230,20 @@ export default {
   outline-offset: -2px;
 }
 @media (max-width: 768px) {
+  .shell {
+    background: url('~@/assets/images/campus-bg-mobile.jpg') center / cover no-repeat;
+  }
   .shell-header {
     height: calc(56px + env(safe-area-inset-top)) !important;
     padding: env(safe-area-inset-top) 12px 0;
+    background: rgba(247, 253, 252, 0.85);
   }
   .shell-body {
     padding-bottom: calc(65px + env(safe-area-inset-bottom));
   }
   .shell-main {
     padding-bottom: 76px;
+    background: transparent;
   }
 }
 </style>

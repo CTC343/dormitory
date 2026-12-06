@@ -410,7 +410,8 @@ export default {
 @media (max-width: 768px) {
   .assistant-root {
     right: 16px;
-    bottom: calc(76px + env(safe-area-inset-bottom));
+    /* 底部导航为入口预留位置，避免悬浮按钮遮挡页面操作。 */
+    bottom: calc(8px + env(safe-area-inset-bottom));
     z-index: 1900;
   }
 
